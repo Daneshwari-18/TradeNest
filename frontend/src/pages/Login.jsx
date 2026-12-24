@@ -14,6 +14,7 @@ function Login() {
 
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -41,20 +42,26 @@ function Login() {
 
   return (
     <div className="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light py-5">
-      <div className="card border-0 shadow-lg rounded-4 overflow-hidden" style={{ maxWidth: '950px', width: '100%' }}>
+      <div
+        className="card border-0 shadow-lg rounded-4 overflow-hidden"
+        style={{ maxWidth: '950px', width: '100%' }}
+      >
         <div className="row g-0">
           <div className="col-md-6 bg-primary text-white d-flex flex-column justify-content-center p-5">
             <h1 className="fw-bold mb-3">
               <i className="bi bi-graph-up-arrow me-2"></i>
               TradeNest
             </h1>
+
             <h3 className="fw-semibold mb-3">
               Your journey into virtual trading starts here.
             </h3>
+
             <p className="text-white-50">
               Learn, explore and practice stock trading with virtual money.
               Build your portfolio without risking real money.
             </p>
+
             <div className="mt-4">
               <i className="bi bi-shield-check fs-1"></i>
               <p className="small mt-2 mb-0">
@@ -88,6 +95,7 @@ function Login() {
                   placeholder="Enter your email"
                   value={formData.email}
                   onChange={handleChange}
+                  autoComplete="email"
                   required
                 />
               </div>
@@ -96,16 +104,33 @@ function Login() {
                 <label htmlFor="password" className="form-label fw-semibold">
                   Password
                 </label>
-                <input
-                  type="password"
-                  className="form-control form-control-lg"
-                  id="password"
-                  name="password"
-                  placeholder="Enter your password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  required
-                />
+
+                <div className="input-group">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    className="form-control form-control-lg"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    value={formData.password}
+                    onChange={handleChange}
+                    autoComplete="current-password"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    className="btn btn-outline-secondary"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  >
+                    <i
+                      className={`bi ${
+                        showPassword ? 'bi-eye-slash' : 'bi-eye'
+                      }`}
+                    ></i>
+                  </button>
+                </div>
               </div>
 
               <button

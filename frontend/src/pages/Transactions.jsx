@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
+import './Transactions.css';
 
 function Transactions() {
   const [transactions, setTransactions] = useState([]);
@@ -26,10 +27,12 @@ function Transactions() {
   }, []);
 
   const formatCurrency = (amount = 0) =>
-    `₹${Number(amount).toLocaleString('en-IN', {
+    new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
-    })}`;
+    }).format(Number(amount) || 0);
 
   const formatDate = (date) =>
     new Date(date).toLocaleString('en-IN', {
@@ -40,14 +43,34 @@ function Transactions() {
       minute: '2-digit',
     });
 
+  const totalBuys = transactions
+    .filter((transaction) => transaction.type === 'BUY')
+    .reduce(
+      (total, transaction) => total + Number(transaction.totalAmount || 0),
+      0
+    );
+
+  const totalSells = transactions
+    .filter((transaction) => transaction.type === 'SELL')
+    .reduce(
+      (total, transaction) => total + Number(transaction.totalAmount || 0),
+      0
+    );
+
+  const buyCount = transactions.filter(
+    (transaction) => transaction.type === 'BUY'
+  ).length;
+
+  const sellCount = transactions.filter(
+    (transaction) => transaction.type === 'SELL'
+  ).length;
+
   return (
-    <div className="container py-4">
-      <div className="d-flex justify-content-between align-items-center mb-4">
+    <div className="container transactions-page">
+      <div className="transactions-header">
         <div>
-          <h2 className="fw-bold">Transaction History</h2>
-          <p className="text-muted mb-0">
-            View all your virtual stock purchases and sales.
-          </p>
+          <h2>Transaction History</h2>
+          <p>Track all your virtual stock purchases and sales.</p>
         </div>
 
         <Link to="/stocks" className="btn btn-primary">
@@ -59,15 +82,15 @@ function Transactions() {
       {error && <div className="alert alert-danger">{error}</div>}
 
       {loading ? (
-        <div className="text-center py-5">
+        <div className="transactions-loading">
           <div className="spinner-border text-primary"></div>
-          <p className="mt-2">Loading transactions...</p>
+          <p className="mt-3 mb-0">Loading transactions...</p>
         </div>
       ) : transactions.length === 0 ? (
-        <div className="text-center border rounded-3 p-5">
-          <i className="bi bi-receipt display-4 text-muted"></i>
-          <h5 className="mt-3">No transactions yet</h5>
-          <p className="text-muted">
+        <div className="transactions-card transactions-empty">
+          <i className="bi bi-receipt transactions-empty-icon"></i>
+          <h5>No transactions yet</h5>
+          <p>
             Your virtual stock purchases and sales will appear here.
           </p>
           <Link to="/stocks" className="btn btn-primary">
@@ -75,17 +98,51 @@ function Transactions() {
           </Link>
         </div>
       ) : (
-        <div className="card border-0 shadow-sm">
-          <div className="card-body">
-            <h5 className="fw-bold mb-3">
-              All Transactions ({transactions.length})
-            </h5>
+        <>
+          <div className="transactions-summary">
+            <div className="transaction-stat-card">
+              <p className="transaction-stat-label">Total Transactions</p>
+              <h3 className="transaction-stat-value">
+                {transactions.length}
+              </h3>
+            </div>
+
+            <div className="transaction-stat-card">
+              <p className="transaction-stat-label">
+                Total Buy Amount ({buyCount} buys)
+              </p>
+              <h3 className="transaction-stat-value">
+                {formatCurrency(totalBuys)}
+              </h3>
+            </div>
+
+            <div className="transaction-stat-card">
+              <p className="transaction-stat-label">
+                Total Sell Amount ({sellCount} sells)
+              </p>
+              <h3 className="transaction-stat-value">
+                {formatCurrency(totalSells)}
+              </h3>
+            </div>
+          </div>
+
+          <div className="transactions-card">
+            <div className="transactions-card-header">
+              <div>
+                <h5>All Transactions</h5>
+                <p>Complete history of your virtual trades.</p>
+              </div>
+
+              <span className="badge bg-light text-dark border">
+                {transactions.length} Records
+              </span>
+            </div>
 
             <div className="table-responsive">
-              <table className="table table-hover align-middle">
-                <thead className="table-light">
+              <table className="table table-hover align-middle transactions-table">
+                <thead>
                   <tr>
-                    <th>Date & Time</th>
+                    <th>Date &amp; Time</th>
                     <th>Stock</th>
                     <th>Type</th>
                     <th>Quantity</th>
@@ -96,30 +153,35 @@ function Transactions() {
 
                 <tbody>
                   {transactions.map((transaction) => (
-                    <tr key={transaction.id}>
+                    <tr key={transaction._id || transaction.id}>
                       <td>{formatDate(transaction.createdAt)}</td>
+
                       <td>
-                        <div className="fw-bold">
-                          {transaction.stock?.symbol}
+                        <div className="transaction-stock-symbol">
+                          {transaction.stock?.symbol || 'N/A'}
                         </div>
-                        <small className="text-muted">
-                          {transaction.stock?.companyName}
-                        </small>
+                        <div className="transaction-company">
+                          {transaction.stock?.companyName || 'Unknown Company'}
+                        </div>
                       </td>
+
                       <td>
                         <span
-                          className={`badge ${
+                          className={`transaction-type ${
                             transaction.type === 'BUY'
-                              ? 'bg-success'
-                              : 'bg-danger'
+                              ? 'transaction-buy'
+                              : 'transaction-sell'
                           }`}
                         >
                           {transaction.type}
                         </span>
                       </td>
+
                       <td>{transaction.quantity}</td>
+
                       <td>{formatCurrency(transaction.price)}</td>
-                      <td className="fw-semibold">
+
+                      <td className="transaction-amount">
                         {formatCurrency(transaction.totalAmount)}
                       </td>
                     </tr>
@@ -128,8 +190,12 @@ function Transactions() {
               </table>
             </div>
           </div>
-        </div>
+        </>
       )}
+
+      <p className="text-muted small mt-4 mb-0">
+        All transactions represent virtual trades for educational practice.
+      </p>
     </div>
   );
 }

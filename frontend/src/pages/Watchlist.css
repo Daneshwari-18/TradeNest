@@ -1,0 +1,196 @@
+
+.watchlist-page {
+  padding-top: 28px;
+  padding-bottom: 40px;
+}
+
+.watchlist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.watchlist-header h2 {
+  color: #172b4d;
+  font-weight: 750;
+  margin-bottom: 6px;
+}
+
+.watchlist-header p {
+  color: #718096;
+  margin-bottom: 0;
+}
+
+.watchlist-info-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid #e8edf3;
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 12px rgba(25, 42, 70, 0.04);
+}
+
+.watchlist-info-label {
+  color: #718096;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.watchlist-info-value {
+  color: #172b4d;
+  font-size: 1.6rem;
+  font-weight: 750;
+  margin-bottom: 0;
+}
+
+.watchlist-card {
+  background: #fff;
+  border: 1px solid #e8edf3;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(25, 42, 70, 0.04);
+  overflow: hidden;
+}
+
+.watchlist-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 24px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.watchlist-card-header h5 {
+  color: #172b4d;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.watchlist-card-header p {
+  color: #718096;
+  font-size: 0.88rem;
+  margin-bottom: 0;
+}
+
+.watchlist-table {
+  min-width: 760px;
+  margin-bottom: 0;
+}
+
+.watchlist-table thead th {
+  background: #f7f9fc;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 15px 18px;
+  border-bottom: 1px solid #e8edf3;
+  white-space: nowrap;
+}
+
+.watchlist-table tbody td {
+  color: #334155;
+  padding: 17px 18px;
+  border-bottom: 1px solid #f0f2f5;
+  vertical-align: middle;
+}
+
+.watchlist-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.watchlist-stock-symbol {
+  color: #172b4d;
+  font-weight: 750;
+}
+
+.watchlist-company {
+  color: #8491a3;
+  font-size: 0.8rem;
+  margin-top: 3px;
+}
+
+.watchlist-price {
+  color: #172b4d;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.watchlist-sector {
+  display: inline-block;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.watchlist-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.watchlist-empty {
+  text-align: center;
+  padding: 65px 20px;
+}
+
+.watchlist-empty-icon {
+  font-size: 3.5rem;
+  color: #a0aec0;
+}
+
+.watchlist-empty h5 {
+  color: #172b4d;
+  font-weight: 700;
+  margin-top: 16px;
+}
+
+.watchlist-empty p {
+  color: #718096;
+  margin-bottom: 22px;
+}
+
+.watchlist-loading {
+  text-align: center;
+  padding: 65px 20px;
+  color: #718096;
+}
+
+.watchlist-footer {
+  color: #8491a3;
+  font-size: 0.82rem;
+  margin-top: 18px;
+}
+
+@media (max-width: 768px) {
+  .watchlist-page {
+    padding-top: 20px;
+  }
+
+  .watchlist-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .watchlist-info-card {
+    padding: 17px;
+  }
+
+  .watchlist-card-header {
+    padding: 18px;
+  }
+
+  .watchlist-info-value {
+    font-size: 1.4rem;
+  }
+}

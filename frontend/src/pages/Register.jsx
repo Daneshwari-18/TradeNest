@@ -16,6 +16,8 @@ function Register() {
 
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -59,20 +61,26 @@ function Register() {
 
   return (
     <div className="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light py-5">
-      <div className="card border-0 shadow-lg rounded-4 overflow-hidden" style={{ maxWidth: '950px', width: '100%' }}>
+      <div
+        className="card border-0 shadow-lg rounded-4 overflow-hidden"
+        style={{ maxWidth: '950px', width: '100%' }}
+      >
         <div className="row g-0">
           <div className="col-md-5 bg-primary text-white d-flex flex-column justify-content-center p-5">
             <h1 className="fw-bold mb-3">
               <i className="bi bi-graph-up-arrow me-2"></i>
               TradeNest
             </h1>
+
             <h3 className="fw-semibold mb-3">
               Start building your trading skills.
             </h3>
+
             <p className="text-white-50">
               Create your account and receive virtual funds to practice
               buying and selling stocks in a simulated environment.
             </p>
+
             <div className="mt-4">
               <i className="bi bi-wallet2 fs-1"></i>
               <p className="small mt-2 mb-0">
@@ -130,33 +138,66 @@ function Register() {
                 <label htmlFor="password" className="form-label fw-semibold">
                   Password
                 </label>
-                <input
-                  type="password"
-                  className="form-control"
-                  id="password"
-                  name="password"
-                  placeholder="Minimum 8 characters"
-                  value={formData.password}
-                  onChange={handleChange}
-                  minLength={8}
-                  required
-                />
+                <div className="input-group">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    className="form-control"
+                    id="password"
+                    name="password"
+                    placeholder="Minimum 8 characters"
+                    value={formData.password}
+                    onChange={handleChange}
+                    minLength={8}
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-outline-secondary"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  >
+                    <i className={`bi ${showPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
+                  </button>
+                </div>
               </div>
 
               <div className="mb-4">
-                <label htmlFor="confirmPassword" className="form-label fw-semibold">
+                <label
+                  htmlFor="confirmPassword"
+                  className="form-label fw-semibold"
+                >
                   Confirm Password
                 </label>
-                <input
-                  type="password"
-                  className="form-control"
-                  id="confirmPassword"
-                  name="confirmPassword"
-                  placeholder="Re-enter your password"
-                  value={formData.confirmPassword}
-                  onChange={handleChange}
-                  required
-                />
+                <div className="input-group">
+                  <input
+                    type={showConfirmPassword ? 'text' : 'password'}
+                    className="form-control"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Re-enter your password"
+                    value={formData.confirmPassword}
+                    onChange={handleChange}
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="btn btn-outline-secondary"
+                    onClick={() =>
+                      setShowConfirmPassword(!showConfirmPassword)
+                    }
+                    aria-label={
+                      showConfirmPassword
+                        ? 'Hide confirm password'
+                        : 'Show confirm password'
+                    }
+                  >
+                    <i
+                      className={`bi ${
+                        showConfirmPassword ? 'bi-eye-slash' : 'bi-eye'
+                      }`}
+                    ></i>
+                  </button>
+                </div>
               </div>
 
               <button

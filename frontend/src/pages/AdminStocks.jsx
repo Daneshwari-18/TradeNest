@@ -27,9 +27,7 @@ function AdminStocks() {
       const response = await api.get('/admin/stocks');
       setStocks(response.data.stocks || []);
     } catch (err) {
-      setError(
-        err.response?.data?.message || 'Unable to load stocks.'
-      );
+      setError(err.response?.data?.message || 'Unable to load stocks.');
     } finally {
       setLoading(false);
     }
@@ -48,6 +46,7 @@ function AdminStocks() {
 
   const handleChange = (event) => {
     const { name, value } = event.target;
+
     setFormData((previous) => ({
       ...previous,
       [name]: value,
@@ -83,9 +82,7 @@ function AdminStocks() {
       resetForm();
       await loadStocks();
     } catch (err) {
-      setError(
-        err.response?.data?.message || 'Unable to save stock.'
-      );
+      setError(err.response?.data?.message || 'Unable to save stock.');
     } finally {
       setSaving(false);
     }
@@ -93,6 +90,7 @@ function AdminStocks() {
 
   const handleEdit = (stock) => {
     setEditingStock(stock);
+
     setFormData({
       symbol: stock.symbol || '',
       companyName: stock.companyName || '',
@@ -132,52 +130,110 @@ function AdminStocks() {
   };
 
   const activeCount = stocks.filter((stock) => stock.isActive).length;
+  const inactiveCount = stocks.length - activeCount;
 
   return (
-    <div>
-      <div className="mb-4">
-        <h2 className="fw-bold">Stock Management</h2>
-        <p className="text-muted">
-          Add, edit, activate and deactivate stocks on TradeNest.
-        </p>
+    <div className="pb-4">
+      <div className="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+          <div className="text-primary fw-semibold small mb-1">
+            ADMINISTRATION
+          </div>
+          <h2 className="fw-bold mb-1">Stock Management</h2>
+          <p className="text-muted mb-0">
+            Add, edit, activate and deactivate stocks on TradeNest.
+          </p>
+        </div>
+
+        <span className="badge bg-primary fs-6 px-3 py-2">
+          <i className="bi bi-graph-up me-2"></i>
+          Stock Control
+        </span>
       </div>
 
-      {error && <div className="alert alert-danger">{error}</div>}
-      {message && <div className="alert alert-success">{message}</div>}
+      {error && (
+        <div className="alert alert-danger" role="alert">
+          <i className="bi bi-exclamation-circle me-2"></i>
+          {error}
+        </div>
+      )}
+
+      {message && (
+        <div className="alert alert-success" role="alert">
+          <i className="bi bi-check-circle me-2"></i>
+          {message}
+        </div>
+      )}
 
       <div className="row g-3 mb-4">
-        <div className="col-md-6">
-          <div className="card border-0 shadow-sm">
-            <div className="card-body">
-              <div className="text-muted">Total Stocks</div>
-              <h3 className="fw-bold">{stocks.length}</h3>
+        <div className="col-md-4">
+          <div className="card border-0 shadow-sm rounded-3 h-100">
+            <div className="card-body p-4 d-flex justify-content-between align-items-center">
+              <div>
+                <p className="text-muted mb-2">Total Stocks</p>
+                <h3 className="fw-bold mb-0">{stocks.length}</h3>
+                <small className="text-muted">Listed stocks</small>
+              </div>
+              <div className="bg-primary bg-opacity-10 text-primary p-3 rounded-3">
+                <i className="bi bi-bar-chart-line fs-3"></i>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="col-md-6">
-          <div className="card border-0 shadow-sm">
-            <div className="card-body">
-              <div className="text-muted">Active Stocks</div>
-              <h3 className="fw-bold text-success">{activeCount}</h3>
+        <div className="col-md-4">
+          <div className="card border-0 shadow-sm rounded-3 h-100">
+            <div className="card-body p-4 d-flex justify-content-between align-items-center">
+              <div>
+                <p className="text-muted mb-2">Active Stocks</p>
+                <h3 className="fw-bold text-success mb-0">{activeCount}</h3>
+                <small className="text-muted">Available for trading</small>
+              </div>
+              <div className="bg-success bg-opacity-10 text-success p-3 rounded-3">
+                <i className="bi bi-check-circle fs-3"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="col-md-4">
+          <div className="card border-0 shadow-sm rounded-3 h-100">
+            <div className="card-body p-4 d-flex justify-content-between align-items-center">
+              <div>
+                <p className="text-muted mb-2">Inactive Stocks</p>
+                <h3 className="fw-bold text-secondary mb-0">{inactiveCount}</h3>
+                <small className="text-muted">Unavailable for trading</small>
+              </div>
+              <div className="bg-secondary bg-opacity-10 text-secondary p-3 rounded-3">
+                <i className="bi bi-pause-circle fs-3"></i>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="card border-0 shadow-sm mb-4">
-        <div className="card-header bg-white py-3">
-          <h5 className="fw-bold mb-0">
-            {editingStock ? 'Edit Stock' : 'Add New Stock'}
+      <div className="card border-0 shadow-sm rounded-3 mb-4">
+        <div className="card-header bg-white border-0 py-3 px-4">
+          <h5 className="fw-bold mb-1">
+            <i className={`bi ${editingStock ? 'bi-pencil-square' : 'bi-plus-circle'} text-primary me-2`}></i>
+            {editingStock ? 'Edit Stock Details' : 'Add New Stock'}
           </h5>
+          <small className="text-muted">
+            {editingStock
+              ? 'Update the selected stock information.'
+              : 'Enter the details below to list a new stock.'}
+          </small>
         </div>
 
         <div className="card-body p-4">
           <form onSubmit={handleSubmit}>
             <div className="row g-3">
               <div className="col-md-4">
-                <label className="form-label">Stock Symbol</label>
+                <label htmlFor="symbol" className="form-label fw-semibold">
+                  Stock Symbol
+                </label>
                 <input
+                  id="symbol"
                   className="form-control"
                   name="symbol"
                   value={formData.symbol}
@@ -189,20 +245,26 @@ function AdminStocks() {
               </div>
 
               <div className="col-md-8">
-                <label className="form-label">Company Name</label>
+                <label htmlFor="companyName" className="form-label fw-semibold">
+                  Company Name
+                </label>
                 <input
+                  id="companyName"
                   className="form-control"
                   name="companyName"
                   value={formData.companyName}
                   onChange={handleChange}
                   required
-                  placeholder="Company name"
+                  placeholder="Enter company name"
                 />
               </div>
 
               <div className="col-md-4">
-                <label className="form-label">Current Price (₹)</label>
+                <label htmlFor="currentPrice" className="form-label fw-semibold">
+                  Current Price (₹)
+                </label>
                 <input
+                  id="currentPrice"
                   type="number"
                   min="0.01"
                   step="0.01"
@@ -215,8 +277,11 @@ function AdminStocks() {
               </div>
 
               <div className="col-md-4">
-                <label className="form-label">Previous Close (₹)</label>
+                <label htmlFor="previousClose" className="form-label fw-semibold">
+                  Previous Close (₹)
+                </label>
                 <input
+                  id="previousClose"
                   type="number"
                   min="0.01"
                   step="0.01"
@@ -229,8 +294,11 @@ function AdminStocks() {
               </div>
 
               <div className="col-md-4">
-                <label className="form-label">Sector</label>
+                <label htmlFor="sector" className="form-label fw-semibold">
+                  Sector
+                </label>
                 <input
+                  id="sector"
                   className="form-control"
                   name="sector"
                   value={formData.sector}
@@ -241,24 +309,28 @@ function AdminStocks() {
               </div>
 
               <div className="col-12">
-                <label className="form-label">Description</label>
+                <label htmlFor="description" className="form-label fw-semibold">
+                  Company Description
+                </label>
                 <textarea
+                  id="description"
                   className="form-control"
                   name="description"
                   rows="3"
                   value={formData.description}
                   onChange={handleChange}
-                  placeholder="Company description"
+                  placeholder="Enter a short company description"
                 />
               </div>
             </div>
 
-            <div className="d-flex gap-2 mt-4">
+            <div className="d-flex gap-2 mt-4 flex-wrap">
               <button
                 type="submit"
-                className="btn btn-primary"
+                className="btn btn-primary px-4"
                 disabled={saving}
               >
+                <i className={`bi ${saving ? 'bi-hourglass-split' : editingStock ? 'bi-check-lg' : 'bi-plus-lg'} me-2`}></i>
                 {saving
                   ? 'Saving...'
                   : editingStock
@@ -269,8 +341,9 @@ function AdminStocks() {
               {editingStock && (
                 <button
                   type="button"
-                  className="btn btn-outline-secondary"
+                  className="btn btn-outline-secondary px-4"
                   onClick={resetForm}
+                  disabled={saving}
                 >
                   Cancel
                 </button>
@@ -280,16 +353,26 @@ function AdminStocks() {
         </div>
       </div>
 
-      <div className="card border-0 shadow-sm">
-        <div className="card-header bg-white py-3">
-          <h5 className="fw-bold mb-0">All Stocks</h5>
+      <div className="card border-0 shadow-sm rounded-3">
+        <div className="card-header bg-white border-0 py-3 px-4">
+          <div className="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <h5 className="fw-bold mb-1">All Stocks</h5>
+              <small className="text-muted">
+                Manage listed stocks and their availability.
+              </small>
+            </div>
+            <span className="badge bg-light text-dark border">
+              {stocks.length} Records
+            </span>
+          </div>
         </div>
 
         <div className="table-responsive">
           <table className="table table-hover align-middle mb-0">
             <thead className="table-light">
               <tr>
-                <th>Symbol</th>
+                <th className="ps-4 py-3">Symbol</th>
                 <th>Company</th>
                 <th>Sector</th>
                 <th>Current Price</th>
@@ -301,36 +384,46 @@ function AdminStocks() {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan="6" className="text-center py-4">
+                  <td colSpan="6" className="text-center py-5">
+                    <div className="spinner-border spinner-border-sm text-primary me-2"></div>
                     Loading stocks...
                   </td>
                 </tr>
               ) : stocks.length > 0 ? (
                 stocks.map((stock) => (
                   <tr key={stock._id}>
-                    <td className="fw-bold">{stock.symbol}</td>
-                    <td>{stock.companyName}</td>
+                    <td className="ps-4 fw-bold text-primary">
+                      {stock.symbol}
+                    </td>
+                    <td className="fw-semibold">{stock.companyName}</td>
                     <td>{stock.sector}</td>
-                    <td>{formatCurrency(stock.currentPrice)}</td>
+                    <td className="fw-semibold">
+                      {formatCurrency(stock.currentPrice)}
+                    </td>
                     <td>
                       <span
                         className={`badge ${
                           stock.isActive ? 'bg-success' : 'bg-secondary'
                         }`}
                       >
+                        <i className={`bi ${stock.isActive ? 'bi-check-circle' : 'bi-pause-circle'} me-1`}></i>
                         {stock.isActive ? 'Active' : 'Inactive'}
                       </span>
                     </td>
                     <td>
-                      <div className="d-flex gap-2">
+                      <div className="d-flex gap-2 flex-wrap">
                         <button
+                          type="button"
                           className="btn btn-sm btn-outline-primary"
                           onClick={() => handleEdit(stock)}
+                          title="Edit stock"
                         >
-                          <i className="bi bi-pencil"></i>
+                          <i className="bi bi-pencil me-1"></i>
+                          Edit
                         </button>
 
                         <button
+                          type="button"
                           className={`btn btn-sm ${
                             stock.isActive
                               ? 'btn-outline-danger'
@@ -338,6 +431,7 @@ function AdminStocks() {
                           }`}
                           onClick={() => handleStatusChange(stock)}
                         >
+                          <i className={`bi ${stock.isActive ? 'bi-pause-circle' : 'bi-play-circle'} me-1`}></i>
                           {stock.isActive ? 'Deactivate' : 'Activate'}
                         </button>
                       </div>
@@ -346,7 +440,8 @@ function AdminStocks() {
                 ))
               ) : (
                 <tr>
-                  <td colSpan="6" className="text-center text-muted py-4">
+                  <td colSpan="6" className="text-center text-muted py-5">
+                    <i className="bi bi-inbox fs-2 d-block mb-2"></i>
                     No stocks found.
                   </td>
                 </tr>
@@ -354,6 +449,12 @@ function AdminStocks() {
             </tbody>
           </table>
         </div>
+      </div>
+
+      <div className="alert alert-info border-0 mt-4 mb-0">
+        <i className="bi bi-info-circle me-2"></i>
+        Only administrators can manage stock listings. Inactive stocks are
+        unavailable for new virtual trades.
       </div>
     </div>
   );
