@@ -1,12 +1,12 @@
 
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
+import './Dashboard.css';
 
 function Dashboard() {
-  const { user, logout, refreshUser } = useAuth();
-  const navigate = useNavigate();
+  const { user, refreshUser } = useAuth();
 
   const [portfolio, setPortfolio] = useState(null);
   const [stocks, setStocks] = useState([]);
@@ -14,21 +14,16 @@ function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
-
   useEffect(() => {
     const loadDashboard = async () => {
       try {
-        const [updatedUser, portfolioResponse, stocksResponse, transactionsResponse] =
-        await Promise.all([
+        const [, portfolioResponse, stocksResponse, transactionsResponse] =
+          await Promise.all([
             refreshUser(),
             api.get('/portfolio'),
             api.get('/stocks'),
             api.get('/transactions'),
-        ]);
+          ]);
 
         setPortfolio(portfolioResponse.data);
         setStocks(stocksResponse.data.stocks || []);
@@ -58,37 +53,17 @@ function Dashboard() {
   const profitLoss = portfolio?.summary?.totalProfitLoss || 0;
 
   return (
-    <div className="min-vh-100 bg-light">
-      <nav className="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
-        <div className="container">
-          <Link className="navbar-brand fw-bold fs-4" to="/dashboard">
-            <i className="bi bi-graph-up-arrow me-2"></i>
-            TradeNest
-          </Link>
-
-          <div className="d-flex align-items-center gap-3">
-            <span className="text-white d-none d-sm-inline">
-              Welcome, {user?.fullName}
-            </span>
-            <button
-              className="btn btn-outline-light btn-sm"
-              onClick={handleLogout}
-            >
-              <i className="bi bi-box-arrow-right me-1"></i>
-              Logout
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      <main className="container py-4">
-        <div className="d-flex justify-content-between align-items-center mb-4">
+    <div className="dashboard-page">
+      <div>
+        {/* Dashboard Header */}
+        <div className="dashboard-header">
           <div>
-            <h2 className="fw-bold mb-1">Dashboard</h2>
-            <p className="text-muted mb-0">
+            <h2 className="dashboard-title">Dashboard</h2>
+            <p className="dashboard-subtitle">
               Your virtual trading overview
             </p>
           </div>
+
           <Link to="/stocks" className="btn btn-primary">
             <i className="bi bi-search me-2"></i>
             Explore Stocks
@@ -104,73 +79,91 @@ function Dashboard() {
         {loading ? (
           <div className="text-center py-5">
             <div className="spinner-border text-primary" role="status"></div>
-            <p className="text-muted mt-3">Loading your dashboard...</p>
+            <p className="text-muted mt-3">
+              Loading your dashboard...
+            </p>
           </div>
         ) : (
           <>
+            {/* Summary Cards */}
             <div className="row g-3 mb-4">
+
+              {/* Virtual Balance */}
               <div className="col-md-6 col-xl-3">
-                <div className="card border-0 shadow-sm h-100">
-                  <div className="card-body">
-                    <div className="text-muted small mb-2">
-                      Virtual Balance
-                    </div>
-                    <h4 className="fw-bold text-primary">
-                      {formatCurrency(user?.virtualBalance)}
-                    </h4>
-                    <i className="bi bi-wallet2 text-primary fs-3"></i>
+                <div className="dashboard-stat-card">
+                  <div className="dashboard-stat-label">
+                    Virtual Balance
+                  </div>
+                  <h4 className="dashboard-stat-value">
+                    {formatCurrency(user?.virtualBalance)}
+                  </h4>
+                  <div className="dashboard-stat-icon">
+                    <i className="bi bi-wallet2"></i>
                   </div>
                 </div>
               </div>
 
+              {/* Portfolio Value */}
               <div className="col-md-6 col-xl-3">
-                <div className="card border-0 shadow-sm h-100">
-                  <div className="card-body">
-                    <div className="text-muted small mb-2">
-                      Portfolio Value
-                    </div>
-                    <h4 className="fw-bold">
-                      {formatCurrency(portfolio?.summary?.totalCurrentValue)}
-                    </h4>
-                    <i className="bi bi-pie-chart text-primary fs-3"></i>
+                <div className="dashboard-stat-card">
+                  <div className="dashboard-stat-label">
+                    Portfolio Value
+                  </div>
+                  <h4 className="dashboard-stat-value">
+                    {formatCurrency(portfolio?.summary?.totalCurrentValue)}
+                  </h4>
+                  <div className="dashboard-stat-icon">
+                    <i className="bi bi-pie-chart"></i>
                   </div>
                 </div>
               </div>
 
+              {/* Total Invested */}
               <div className="col-md-6 col-xl-3">
-                <div className="card border-0 shadow-sm h-100">
-                  <div className="card-body">
-                    <div className="text-muted small mb-2">
-                      Total Invested
-                    </div>
-                    <h4 className="fw-bold">
-                      {formatCurrency(portfolio?.summary?.totalInvested)}
-                    </h4>
-                    <i className="bi bi-currency-rupee text-primary fs-3"></i>
+                <div className="dashboard-stat-card">
+                  <div className="dashboard-stat-label">
+                    Total Invested
+                  </div>
+                  <h4 className="dashboard-stat-value">
+                    {formatCurrency(portfolio?.summary?.totalInvested)}
+                  </h4>
+                  <div className="dashboard-stat-icon">
+                    <i className="bi bi-currency-rupee"></i>
                   </div>
                 </div>
               </div>
 
+              {/* Total Profit / Loss */}
               <div className="col-md-6 col-xl-3">
-                <div className="card border-0 shadow-sm h-100">
-                  <div className="card-body">
-                    <div className="text-muted small mb-2">
-                      Total Profit / Loss
-                    </div>
-                    <h4 className={`fw-bold ${profitLoss >= 0 ? 'text-success' : 'text-danger'}`}>
-                      {formatCurrency(profitLoss)}
-                    </h4>
-                    <i className="bi bi-graph-up-arrow text-success fs-3"></i>
+                <div className="dashboard-stat-card">
+                  <div className="dashboard-stat-label">
+                    Total Profit / Loss
+                  </div>
+                  <h4
+                    className={`dashboard-stat-value ${
+                      profitLoss >= 0 ? 'text-success' : 'text-danger'
+                    }`}
+                  >
+                    {formatCurrency(profitLoss)}
+                  </h4>
+                  <div className="dashboard-stat-icon">
+                    <i className="bi bi-graph-up-arrow"></i>
                   </div>
                 </div>
               </div>
+
             </div>
 
+            {/* Stocks and Transactions */}
             <div className="row g-4">
+
+              {/* Available Stocks */}
               <div className="col-lg-7">
-                <div className="card border-0 shadow-sm">
-                  <div className="card-header bg-white py-3 d-flex justify-content-between">
-                    <h5 className="fw-bold mb-0">Available Stocks</h5>
+                <div className="dashboard-section-card">
+                  <div className="dashboard-section-header">
+                    <h5 className="dashboard-section-title">
+                      Available Stocks
+                    </h5>
                     <Link to="/stocks" className="text-decoration-none">
                       View All
                     </Link>
@@ -185,17 +178,22 @@ function Dashboard() {
                           <th>Price</th>
                         </tr>
                       </thead>
+
                       <tbody>
                         {stocks.length > 0 ? (
                           stocks.slice(0, 5).map((stock) => (
                             <tr key={stock._id}>
                               <td>
-                                <div className="fw-semibold">{stock.symbol}</div>
+                                <div className="fw-semibold">
+                                  {stock.symbol}
+                                </div>
                                 <small className="text-muted">
                                   {stock.companyName}
                                 </small>
                               </td>
+
                               <td>{stock.sector}</td>
+
                               <td className="fw-semibold">
                                 {formatCurrency(stock.currentPrice)}
                               </td>
@@ -203,7 +201,10 @@ function Dashboard() {
                           ))
                         ) : (
                           <tr>
-                            <td colSpan="3" className="text-center text-muted py-4">
+                            <td
+                              colSpan="3"
+                              className="text-center text-muted py-4"
+                            >
                               No stocks available.
                             </td>
                           </tr>
@@ -214,13 +215,16 @@ function Dashboard() {
                 </div>
               </div>
 
+              {/* Recent Transactions */}
               <div className="col-lg-5">
-                <div className="card border-0 shadow-sm h-100">
-                  <div className="card-header bg-white py-3">
-                    <h5 className="fw-bold mb-0">Recent Transactions</h5>
+                <div className="dashboard-section-card">
+                  <div className="dashboard-section-header">
+                    <h5 className="dashboard-section-title">
+                      Recent Transactions
+                    </h5>
                   </div>
 
-                  <div className="card-body">
+                  <div className="p-3">
                     {transactions.length > 0 ? (
                       transactions.map((transaction) => (
                         <div
@@ -232,13 +236,23 @@ function Dashboard() {
                               {transaction.stock?.symbol || 'Stock'}
                             </div>
                             <small className="text-muted">
-                              {new Date(transaction.createdAt).toLocaleDateString('en-IN')}
+                              {new Date(
+                                transaction.createdAt
+                              ).toLocaleDateString('en-IN')}
                             </small>
                           </div>
+
                           <div className="text-end">
-                            <span className={`badge ${transaction.type === 'BUY' ? 'bg-success' : 'bg-danger'}`}>
+                            <span
+                              className={`badge ${
+                                transaction.type === 'BUY'
+                                  ? 'bg-success'
+                                  : 'bg-danger'
+                              }`}
+                            >
                               {transaction.type}
                             </span>
+
                             <div className="small fw-semibold mt-1">
                               {formatCurrency(transaction.totalAmount)}
                             </div>
@@ -260,8 +274,10 @@ function Dashboard() {
                   </div>
                 </div>
               </div>
+
             </div>
 
+            {/* Educational Disclaimer */}
             <div className="alert alert-info border-0 mt-4 mb-0">
               <i className="bi bi-info-circle me-2"></i>
               TradeNest uses virtual money and sample stock prices for
@@ -269,7 +285,7 @@ function Dashboard() {
             </div>
           </>
         )}
-      </main>
+      </div>
     </div>
   );
 }
