@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
+import './Stocks.css';
 
 function Stocks() {
   const [stocks, setStocks] = useState([]);
@@ -30,9 +31,9 @@ function Stocks() {
     const keyword = search.toLowerCase();
 
     return (
-      stock.symbol.toLowerCase().includes(keyword) ||
-      stock.companyName.toLowerCase().includes(keyword) ||
-      stock.sector.toLowerCase().includes(keyword)
+      stock.symbol?.toLowerCase().includes(keyword) ||
+      stock.companyName?.toLowerCase().includes(keyword) ||
+      stock.sector?.toLowerCase().includes(keyword)
     );
   });
 
@@ -44,130 +45,212 @@ function Stocks() {
     }).format(amount || 0);
 
   return (
-    <div className="min-vh-100 bg-light">
-      <nav className="navbar navbar-dark bg-primary shadow-sm">
-        <div className="container">
-          <Link to="/dashboard" className="navbar-brand fw-bold fs-4">
-            <i className="bi bi-graph-up-arrow me-2"></i>
-            TradeNest
-          </Link>
-          <Link to="/dashboard" className="btn btn-outline-light btn-sm">
-            <i className="bi bi-arrow-left me-1"></i>
-            Dashboard
-          </Link>
-        </div>
-      </nav>
+    <div className="stocks-page">
 
-      <main className="container py-4">
-        <div className="mb-4">
-          <h2 className="fw-bold">Explore Stocks</h2>
-          <p className="text-muted">
-            Browse companies and explore available sample stock prices.
+      {/* Page Header */}
+      <div className="stocks-header">
+        <div>
+          <div className="stocks-eyebrow">
+            <i className="bi bi-graph-up-arrow me-2"></i>
+            VIRTUAL MARKETPLACE
+          </div>
+
+          <h2 className="stocks-title">Explore Stocks</h2>
+
+          <p className="stocks-subtitle">
+            Discover companies and explore sample stock prices.
           </p>
         </div>
 
-        <div className="card border-0 shadow-sm mb-4">
-          <div className="card-body">
-            <label htmlFor="stockSearch" className="form-label fw-semibold">
-              Search stocks
-            </label>
-            <div className="input-group">
-              <span className="input-group-text bg-white">
-                <i className="bi bi-search"></i>
-              </span>
-              <input
-                id="stockSearch"
-                type="text"
-                className="form-control"
-                placeholder="Search by symbol, company or sector..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-            </div>
+        <div className="stocks-count-card">
+          <i className="bi bi-bar-chart-line"></i>
+          <div>
+            <h4>{stocks.length}</h4>
+            <span>Available Stocks</span>
           </div>
         </div>
+      </div>
 
-        {error && <div className="alert alert-danger">{error}</div>}
+      {/* Search Section */}
+      <div className="stocks-search-card">
+        <div className="stocks-search-heading">
+          <h5>Find Your Stocks</h5>
+          <span>Search by company, symbol or sector</span>
+        </div>
 
-        {loading ? (
-          <div className="text-center py-5">
-            <div className="spinner-border text-primary" role="status"></div>
-            <p className="text-muted mt-3">Loading stocks...</p>
-          </div>
-        ) : (
-          <div className="card border-0 shadow-sm">
-            <div className="card-header bg-white py-3">
-              <h5 className="fw-bold mb-0">
-                Available Stocks ({filteredStocks.length})
-              </h5>
+        <div className="stocks-search-input">
+          <i className="bi bi-search"></i>
+
+          <input
+            id="stockSearch"
+            type="text"
+            placeholder="Example: TCS, Infosys, Banking..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+
+          {search && (
+            <button
+              type="button"
+              className="stocks-clear-btn"
+              onClick={() => setSearch('')}
+              aria-label="Clear search"
+            >
+              <i className="bi bi-x-circle"></i>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Error Message */}
+      {error && (
+        <div className="alert alert-danger" role="alert">
+          <i className="bi bi-exclamation-circle me-2"></i>
+          {error}
+        </div>
+      )}
+
+      {/* Stocks Table */}
+      {loading ? (
+        <div className="stocks-loading">
+          <div className="spinner-border text-primary" role="status"></div>
+          <p>Loading available stocks...</p>
+        </div>
+      ) : (
+        <div className="stocks-table-card">
+
+          <div className="stocks-table-header">
+            <div>
+              <h5>Market Overview</h5>
+              <p>Explore available companies and their prices</p>
             </div>
 
-            <div className="table-responsive">
-              <table className="table table-hover align-middle mb-0">
-                <thead className="table-light">
-                  <tr>
-                    <th>Company</th>
-                    <th>Symbol</th>
-                    <th>Sector</th>
-                    <th>Current Price</th>
-                    <th>Previous Close</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
+            <span className="stocks-result-count">
+              {filteredStocks.length} Results
+            </span>
+          </div>
 
-                <tbody>
-                  {filteredStocks.length > 0 ? (
-                    filteredStocks.map((stock) => {
-                      const change =
-                        stock.currentPrice - stock.previousClose;
+          <div className="table-responsive">
+            <table className="table stocks-table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Company</th>
+                  <th>Symbol</th>
+                  <th>Sector</th>
+                  <th>Current Price</th>
+                  <th>Previous Close</th>
+                  <th>Price Change</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
 
-                      return (
-                        <tr key={stock._id}>
-                          <td className="fw-semibold">
+              <tbody>
+                {filteredStocks.length > 0 ? (
+                  filteredStocks.map((stock) => {
+                    const change =
+                      stock.currentPrice - stock.previousClose;
+
+                    const isPositive = change >= 0;
+
+                    return (
+                      <tr key={stock._id}>
+                        <td>
+                          <div className="stocks-company-name">
                             {stock.companyName}
-                          </td>
-                          <td>
-                            <span className="badge bg-primary-subtle text-primary">
-                              {stock.symbol}
-                            </span>
-                          </td>
-                          <td>{stock.sector}</td>
-                          <td className="fw-semibold">
-                            {formatCurrency(stock.currentPrice)}
-                          </td>
-                          <td>
-                            {formatCurrency(stock.previousClose)}
-                          </td>
-                          <td>
-                            <Link
-                              to={`/stocks/${stock._id}`}
-                              className="btn btn-sm btn-outline-primary"
-                            >
-                              View Details
-                            </Link>
-                          </td>
-                        </tr>
-                      );
-                    })
-                  ) : (
-                    <tr>
-                      <td colSpan="6" className="text-center text-muted py-5">
-                        No matching stocks found.
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
+                          </div>
+                          <small className="text-muted">
+                            Listed Company
+                          </small>
+                        </td>
 
-        <div className="alert alert-info border-0 mt-4">
-          <i className="bi bi-info-circle me-2"></i>
-          Stock prices are sample values used for virtual trading practice,
-          not live market prices.
+                        <td>
+                          <span className="stocks-symbol">
+                            {stock.symbol}
+                          </span>
+                        </td>
+
+                        <td>
+                          <span className="stocks-sector">
+                            {stock.sector}
+                          </span>
+                        </td>
+
+                        <td className="stocks-price">
+                          {formatCurrency(stock.currentPrice)}
+                        </td>
+
+                        <td className="stocks-previous-price">
+                          {formatCurrency(stock.previousClose)}
+                        </td>
+
+                        <td>
+                          <span
+                            className={`stocks-change ${
+                              isPositive
+                                ? 'stocks-positive'
+                                : 'stocks-negative'
+                            }`}
+                          >
+                            <i
+                              className={`bi ${
+                                isPositive
+                                  ? 'bi-arrow-up-right'
+                                  : 'bi-arrow-down-right'
+                              } me-1`}
+                            ></i>
+                            {formatCurrency(Math.abs(change))}
+                          </span>
+                        </td>
+
+                        <td>
+                          <Link
+                            to={`/stocks/${stock._id}`}
+                            className="stocks-view-btn"
+                          >
+                            View Details
+                            <i className="bi bi-arrow-right ms-2"></i>
+                          </Link>
+                        </td>
+                      </tr>
+                    );
+                  })
+                ) : (
+                  <tr>
+                    <td colSpan="7">
+                      <div className="stocks-empty-state">
+                        <i className="bi bi-search"></i>
+                        <h6>No matching stocks found</h6>
+                        <p>Try searching with another company or symbol.</p>
+                        {search && (
+                          <button
+                            className="btn btn-outline-primary btn-sm"
+                            onClick={() => setSearch('')}
+                          >
+                            Clear Search
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
-      </main>
+      )}
+
+      {/* Educational Disclaimer */}
+      <div className="stocks-disclaimer">
+        <i className="bi bi-info-circle-fill"></i>
+        <div>
+          <strong>Educational Practice Only</strong>
+          <p>
+            Stock prices are sample values used for virtual trading practice.
+            They are not live market prices, and no real trades are executed.
+          </p>
+        </div>
+      </div>
+
     </div>
   );
 }

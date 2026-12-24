@@ -118,6 +118,8 @@ function StockDetails() {
 
   return (
     <div className="min-vh-100 bg-light">
+
+      {/* Navigation */}
       <nav className="navbar navbar-dark bg-primary shadow-sm">
         <div className="container">
           <Link to="/dashboard" className="navbar-brand fw-bold fs-4">
@@ -133,67 +135,122 @@ function StockDetails() {
       </nav>
 
       <main className="container py-4">
+
+        {/* Stock Header */}
         <div className="mb-4">
-          <h2 className="fw-bold">{stock.companyName}</h2>
-          <span className="badge bg-primary me-2">{stock.symbol}</span>
-          <span className="text-muted">{stock.sector}</span>
+          <h2 className="fw-bold text-dark opacity-100">
+            {stock.companyName}
+          </h2>
+
+          <span className="badge bg-primary me-2">
+            {stock.symbol}
+          </span>
+
+          <span className="text-secondary">
+            {stock.sector}
+          </span>
         </div>
 
+        {/* Success Message */}
         {message && (
-          <div className="alert alert-success">{message}</div>
+          <div className="alert alert-success">
+            <i className="bi bi-check-circle me-2"></i>
+            {message}
+          </div>
         )}
 
+        {/* Error Message */}
         {error && (
-          <div className="alert alert-danger">{error}</div>
+          <div className="alert alert-danger">
+            <i className="bi bi-exclamation-circle me-2"></i>
+            {error}
+          </div>
         )}
 
         <div className="row g-4">
+
+          {/* Stock Information */}
           <div className="col-lg-7">
             <div className="card border-0 shadow-sm">
               <div className="card-body p-4">
-                <h6 className="text-muted">Current Sample Price</h6>
 
-                <h2 className="fw-bold mb-2">
+                <h6 className="text-secondary fw-semibold">
+                  Current Sample Price
+                </h6>
+
+                <h2 className="fw-bold mb-2 text-dark opacity-100">
                   {formatCurrency(stock.currentPrice)}
                 </h2>
 
                 <p className={isPositive ? 'text-success' : 'text-danger'}>
-                  <i className={`bi ${isPositive ? 'bi-arrow-up-right' : 'bi-arrow-down-right'} me-1`}></i>
-                  {formatCurrency(Math.abs(priceChange))} compared with previous close
+                  <i
+                    className={`bi ${
+                      isPositive
+                        ? 'bi-arrow-up-right'
+                        : 'bi-arrow-down-right'
+                    } me-1`}
+                  ></i>
+
+                  {formatCurrency(Math.abs(priceChange))}
+                  {' compared with previous close'}
                 </p>
 
                 <hr />
 
+                {/* Additional Information */}
                 <div className="row g-3">
+
                   <div className="col-6">
-                    <small className="text-muted">Previous Close</small>
-                    <h6 className="fw-semibold mt-1">
+                    <small className="text-secondary">
+                      Previous Close
+                    </small>
+
+                    <h6 className="fw-semibold mt-1 text-dark">
                       {formatCurrency(stock.previousClose)}
                     </h6>
                   </div>
 
                   <div className="col-6">
-                    <small className="text-muted">Sector</small>
-                    <h6 className="fw-semibold mt-1">{stock.sector}</h6>
+                    <small className="text-secondary">
+                      Sector
+                    </small>
+
+                    <h6 className="fw-semibold mt-1 text-dark">
+                      {stock.sector}
+                    </h6>
                   </div>
+
                 </div>
 
                 <hr />
 
-                <h5 className="fw-bold">About the Company</h5>
-                <p className="text-muted mb-0">
-                  {stock.description || 'No company description available.'}
+                {/* Company Description */}
+                <h5 className="fw-bold text-dark">
+                  About the Company
+                </h5>
+
+                <p className="text-secondary mb-0">
+                  {stock.description ||
+                    'No company description available.'}
                 </p>
+
               </div>
             </div>
           </div>
 
+          {/* Virtual Trading */}
           <div className="col-lg-5">
             <div className="card border-0 shadow-sm">
               <div className="card-body p-4">
-                <h5 className="fw-bold mb-3">Virtual Trading</h5>
 
-                <label htmlFor="quantity" className="form-label">
+                <h5 className="fw-bold text-dark mb-3">
+                  Virtual Trading
+                </h5>
+
+                <label
+                  htmlFor="quantity"
+                  className="form-label fw-semibold"
+                >
                   Quantity
                 </label>
 
@@ -207,13 +264,20 @@ function StockDetails() {
                   onChange={(e) => setQuantity(e.target.value)}
                 />
 
+                {/* Estimated Value */}
                 <div className="d-flex justify-content-between mb-3">
-                  <span className="text-muted">Estimated Value</span>
-                  <strong>
-                    {formatCurrency(stock.currentPrice * (Number(quantity) || 0))}
+                  <span className="text-secondary">
+                    Estimated Value
+                  </span>
+
+                  <strong className="text-dark">
+                    {formatCurrency(
+                      stock.currentPrice * (Number(quantity) || 0)
+                    )}
                   </strong>
                 </div>
 
+                {/* Buy Button */}
                 <button
                   className="btn btn-success w-100 mb-2"
                   onClick={() => handleTrade('buy')}
@@ -222,6 +286,7 @@ function StockDetails() {
                   {actionLoading ? 'Processing...' : 'Buy Stock'}
                 </button>
 
+                {/* Sell Button */}
                 <button
                   className="btn btn-danger w-100 mb-3"
                   onClick={() => handleTrade('sell')}
@@ -230,6 +295,7 @@ function StockDetails() {
                   {actionLoading ? 'Processing...' : 'Sell Stock'}
                 </button>
 
+                {/* Watchlist Button */}
                 <button
                   className="btn btn-outline-primary w-100"
                   onClick={handleWatchlist}
@@ -239,13 +305,15 @@ function StockDetails() {
                   Add to Watchlist
                 </button>
 
-                <p className="text-muted small mt-3 mb-0">
+                <p className="text-secondary small mt-3 mb-0">
                   All transactions use virtual money. No real trades or
                   payments are involved.
                 </p>
+
               </div>
             </div>
           </div>
+
         </div>
       </main>
     </div>
