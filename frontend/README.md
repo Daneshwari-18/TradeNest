@@ -1,16 +1,88 @@
-# React + Vite
+# TradeNest Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This folder contains the frontend application of **TradeNest**, a virtual stock trading platform built using React.
 
-Currently, two official plugins are available:
+## Technologies Used
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React.js
+- JavaScript
+- Bootstrap 5
+- Bootstrap Icons
+- React Router DOM
+- Axios
+- Vite
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- User registration and login
+- User dashboard
+- Browse and search stocks
+- View stock details
+- Virtual stock buying and selling
+- Portfolio management
+- Watchlist management
+- Transaction history
+- Admin dashboard
+- Stock management
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 1. Install Dependencies
+
+```bash
+npm install
+```
+
+### 2. Start Development Server
+
+```bash
+npm run dev
+```
+
+Vite will display the local development URL in the terminal.
+
+### 3. Create Production Build
+
+```bash
+npm run build
+```
+
+### 4. Preview Production Build
+
+```bash
+npm run preview
+```
+
+## Project Structure
+
+```text
+frontend/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── context/
+│   ├── layouts/
+│   ├── pages/
+│   ├── services/
+│   ├── App.jsx
+│   ├── App.css
+│   └── main.jsx
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+## Backend Connection
+
+The frontend communicates with the TradeNest backend API built using Node.js and Express.js.
+
+Make sure the backend server and MongoDB database are configured and running before using the application.
+
+For complete installation instructions, features and project information, see the [main project README](../README.md).
+
+## Project
+
+**TradeNest – Virtual Stock Trading Platform**
+
+Educational project for practicing stock trading with virtual funds only.
