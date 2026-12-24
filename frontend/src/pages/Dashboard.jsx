@@ -25,8 +25,11 @@ function Dashboard() {
             api.get('/transactions'),
           ]);
 
-        setPortfolio(portfolioResponse.data);
+        // Extract portfolio data from the correct nested response
+        setPortfolio(portfolioResponse.data.portfolio || null);
+
         setStocks(stocksResponse.data.stocks || []);
+
         setTransactions(
           transactionsResponse.data.transactions?.slice(0, 5) || []
         );
@@ -48,9 +51,11 @@ function Dashboard() {
       style: 'currency',
       currency: 'INR',
       maximumFractionDigits: 2,
-    }).format(amount || 0);
+    }).format(Number(amount) || 0);
 
-  const profitLoss = portfolio?.summary?.totalProfitLoss || 0;
+  const profitLoss = Number(
+    portfolio?.summary?.totalProfitLoss || 0
+  );
 
   return (
     <div className="dashboard-page">
@@ -94,9 +99,11 @@ function Dashboard() {
                   <div className="dashboard-stat-label">
                     Virtual Balance
                   </div>
+
                   <h4 className="dashboard-stat-value">
                     {formatCurrency(user?.virtualBalance)}
                   </h4>
+
                   <div className="dashboard-stat-icon">
                     <i className="bi bi-wallet2"></i>
                   </div>
@@ -109,9 +116,13 @@ function Dashboard() {
                   <div className="dashboard-stat-label">
                     Portfolio Value
                   </div>
+
                   <h4 className="dashboard-stat-value">
-                    {formatCurrency(portfolio?.summary?.totalCurrentValue)}
+                    {formatCurrency(
+                      portfolio?.summary?.totalCurrentValue
+                    )}
                   </h4>
+
                   <div className="dashboard-stat-icon">
                     <i className="bi bi-pie-chart"></i>
                   </div>
@@ -124,9 +135,13 @@ function Dashboard() {
                   <div className="dashboard-stat-label">
                     Total Invested
                   </div>
+
                   <h4 className="dashboard-stat-value">
-                    {formatCurrency(portfolio?.summary?.totalInvested)}
+                    {formatCurrency(
+                      portfolio?.summary?.totalInvested
+                    )}
                   </h4>
+
                   <div className="dashboard-stat-icon">
                     <i className="bi bi-currency-rupee"></i>
                   </div>
@@ -139,13 +154,17 @@ function Dashboard() {
                   <div className="dashboard-stat-label">
                     Total Profit / Loss
                   </div>
+
                   <h4
                     className={`dashboard-stat-value ${
-                      profitLoss >= 0 ? 'text-success' : 'text-danger'
+                      profitLoss >= 0
+                        ? 'text-success'
+                        : 'text-danger'
                     }`}
                   >
                     {formatCurrency(profitLoss)}
                   </h4>
+
                   <div className="dashboard-stat-icon">
                     <i className="bi bi-graph-up-arrow"></i>
                   </div>
@@ -164,6 +183,7 @@ function Dashboard() {
                     <h5 className="dashboard-section-title">
                       Available Stocks
                     </h5>
+
                     <Link to="/stocks" className="text-decoration-none">
                       View All
                     </Link>
@@ -187,6 +207,7 @@ function Dashboard() {
                                 <div className="fw-semibold">
                                   {stock.symbol}
                                 </div>
+
                                 <small className="text-muted">
                                   {stock.companyName}
                                 </small>
@@ -228,13 +249,14 @@ function Dashboard() {
                     {transactions.length > 0 ? (
                       transactions.map((transaction) => (
                         <div
-                          key={transaction.id}
+                          key={transaction._id || transaction.id}
                           className="d-flex justify-content-between align-items-center border-bottom py-3"
                         >
                           <div>
                             <div className="fw-semibold">
                               {transaction.stock?.symbol || 'Stock'}
                             </div>
+
                             <small className="text-muted">
                               {new Date(
                                 transaction.createdAt
