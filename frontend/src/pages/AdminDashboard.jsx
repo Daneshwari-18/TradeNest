@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
+import './AdminDashboard.css';
 
 function AdminDashboard() {
   const [users, setUsers] = useState([]);
@@ -47,106 +48,116 @@ function AdminDashboard() {
       title: 'Registered Users',
       value: users.length,
       icon: 'bi-people',
-      color: 'primary',
+      color: 'blue',
       description: 'Total platform accounts',
     },
     {
       title: 'Active Stocks',
       value: activeStocks,
       icon: 'bi-graph-up-arrow',
-      color: 'success',
+      color: 'green',
       description: 'Available for trading',
     },
     {
       title: 'Inactive Stocks',
       value: inactiveStocks,
       icon: 'bi-pause-circle',
-      color: 'secondary',
+      color: 'purple',
       description: 'Currently unavailable',
     },
   ];
 
   return (
-    <div className="pb-4">
-      <div className="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <div className="admin-dashboard">
+
+      {/* Page heading */}
+      <div className="admin-page-heading">
         <div>
-          <div className="text-primary fw-semibold small mb-1">
+          <div className="admin-eyebrow">
+            <span className="admin-eyebrow-dot"></span>
             ADMINISTRATION
           </div>
-          <h2 className="fw-bold mb-1">Admin Dashboard</h2>
-          <p className="text-muted mb-0">
+
+          <h1>Admin Dashboard</h1>
+
+          <p>
             Manage users and monitor the TradeNest platform.
           </p>
         </div>
 
-        <Link to="/admin/stocks" className="btn btn-primary px-4">
-          <i className="bi bi-gear me-2"></i>
+        <Link to="/admin/stocks" className="admin-primary-btn">
+          <i className="bi bi-gear-fill"></i>
           Manage Stocks
+          <i className="bi bi-arrow-up-right"></i>
         </Link>
       </div>
 
       {error && (
-        <div className="alert alert-danger" role="alert">
-          <i className="bi bi-exclamation-circle me-2"></i>
+        <div className="admin-error" role="alert">
+          <i className="bi bi-exclamation-circle"></i>
           {error}
         </div>
       )}
 
       {loading ? (
-        <div className="text-center py-5">
+        <div className="admin-loading">
           <div className="spinner-border text-primary" role="status"></div>
-          <p className="text-muted mt-3">Loading admin data...</p>
+          <p>Loading admin data...</p>
         </div>
       ) : (
         <>
-          <div className="row g-3 mb-4">
-            {summaryCards.map((card) => (
-              <div className="col-md-4" key={card.title}>
-                <div className="card border-0 shadow-sm h-100 rounded-3">
-                  <div className="card-body p-4">
-                    <div className="d-flex justify-content-between align-items-start">
-                      <div>
-                        <p className="text-muted mb-2">{card.title}</p>
-                        <h2 className={`fw-bold text-${card.color} mb-1`}>
-                          {card.value}
-                        </h2>
-                        <small className="text-muted">
-                          {card.description}
-                        </small>
-                      </div>
-
-                      <div
-                        className={`bg-${card.color} bg-opacity-10 text-${card.color} rounded-3 p-3`}
-                      >
-                        <i className={`bi ${card.icon} fs-3`}></i>
-                      </div>
-                    </div>
+          {/* Summary cards */}
+          <div className="admin-summary-grid">
+            {summaryCards.map((card, index) => (
+              <div
+                className={`admin-summary-card ${card.color}`}
+                key={card.title}
+              >
+                <div className="admin-summary-top">
+                  <div className="admin-summary-icon">
+                    <i className={`bi ${card.icon}`}></i>
                   </div>
+
+                  <span className="admin-card-number">
+                    0{index + 1}
+                  </span>
                 </div>
+
+                <div className="admin-summary-value">
+                  {card.value}
+                </div>
+
+                <h3>{card.title}</h3>
+
+                <p>{card.description}</p>
               </div>
             ))}
           </div>
 
-          <div className="card border-0 shadow-sm rounded-3 mb-4">
-            <div className="card-header bg-white border-0 py-3 px-4">
-              <div className="d-flex justify-content-between align-items-center">
-                <div>
-                  <h5 className="fw-bold mb-1">Registered Users</h5>
-                  <small className="text-muted">
-                    Users registered on TradeNest
-                  </small>
+          {/* Registered users */}
+          <section className="admin-panel">
+            <div className="admin-panel-header">
+              <div className="admin-panel-title">
+                <div className="admin-panel-icon blue-icon">
+                  <i className="bi bi-people-fill"></i>
                 </div>
-                <span className="badge bg-primary rounded-pill">
-                  {users.length} Users
-                </span>
+
+                <div>
+                  <h2>Registered Users</h2>
+                  <p>Users registered on TradeNest</p>
+                </div>
               </div>
+
+              <span className="admin-count-badge">
+                {users.length} Users
+              </span>
             </div>
 
             <div className="table-responsive">
-              <table className="table table-hover align-middle mb-0">
-                <thead className="table-light">
+              <table className="table admin-table align-middle mb-0">
+                <thead>
                   <tr>
-                    <th className="ps-4 py-3">Name</th>
+                    <th>Name</th>
                     <th>Email Address</th>
                     <th>Virtual Balance</th>
                     <th>Role</th>
@@ -157,21 +168,31 @@ function AdminDashboard() {
                   {users.length > 0 ? (
                     users.map((item) => (
                       <tr key={item._id || item.id}>
-                        <td className="ps-4 fw-semibold">
-                          {item.fullName}
+                        <td>
+                          <div className="admin-user-cell">
+                            <div className="admin-user-avatar">
+                              {item.fullName?.charAt(0)?.toUpperCase() || 'U'}
+                            </div>
+
+                            <span>{item.fullName}</span>
+                          </div>
                         </td>
-                        <td>{item.email}</td>
-                        <td className="fw-semibold">
+
+                        <td className="admin-secondary-cell">
+                          {item.email}
+                        </td>
+
+                        <td className="admin-money-cell">
                           {formatCurrency(item.virtualBalance)}
                         </td>
+
                         <td>
                           <span
-                            className={`badge ${
-                              item.role === 'admin'
-                                ? 'bg-dark'
-                                : 'bg-primary'
+                            className={`admin-role-badge ${
+                              item.role === 'admin' ? 'admin-role' : 'user-role'
                             }`}
                           >
+                            <i className="bi bi-circle-fill"></i>
                             {item.role}
                           </span>
                         </td>
@@ -179,7 +200,7 @@ function AdminDashboard() {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan="4" className="text-center text-muted py-4">
+                      <td colSpan="4" className="admin-empty">
                         No users found.
                       </td>
                     </tr>
@@ -187,33 +208,33 @@ function AdminDashboard() {
                 </tbody>
               </table>
             </div>
-          </div>
+          </section>
 
-          <div className="card border-0 shadow-sm rounded-3">
-            <div className="card-header bg-white border-0 py-3 px-4">
-              <div className="d-flex justify-content-between align-items-center">
-                <div>
-                  <h5 className="fw-bold mb-1">Stock Overview</h5>
-                  <small className="text-muted">
-                    Recently listed platform stocks
-                  </small>
+          {/* Stock overview */}
+          <section className="admin-panel">
+            <div className="admin-panel-header">
+              <div className="admin-panel-title">
+                <div className="admin-panel-icon green-icon">
+                  <i className="bi bi-graph-up-arrow"></i>
                 </div>
 
-                <Link
-                  to="/admin/stocks"
-                  className="btn btn-sm btn-outline-primary"
-                >
-                  View All Stocks
-                  <i className="bi bi-arrow-right ms-2"></i>
-                </Link>
+                <div>
+                  <h2>Stock Overview</h2>
+                  <p>Recently listed platform stocks</p>
+                </div>
               </div>
+
+              <Link to="/admin/stocks" className="admin-outline-btn">
+                View All Stocks
+                <i className="bi bi-arrow-right"></i>
+              </Link>
             </div>
 
             <div className="table-responsive">
-              <table className="table table-hover align-middle mb-0">
-                <thead className="table-light">
+              <table className="table admin-table align-middle mb-0">
+                <thead>
                   <tr>
-                    <th className="ps-4 py-3">Symbol</th>
+                    <th>Symbol</th>
                     <th>Company</th>
                     <th>Sector</th>
                     <th>Current Price</th>
@@ -225,22 +246,31 @@ function AdminDashboard() {
                   {stocks.length > 0 ? (
                     stocks.slice(0, 5).map((stock) => (
                       <tr key={stock._id}>
-                        <td className="ps-4 fw-bold text-primary">
-                          {stock.symbol}
+                        <td>
+                          <span className="admin-stock-symbol">
+                            {stock.symbol}
+                          </span>
                         </td>
-                        <td>{stock.companyName}</td>
-                        <td>{stock.sector}</td>
-                        <td className="fw-semibold">
+
+                        <td className="admin-company-cell">
+                          {stock.companyName}
+                        </td>
+
+                        <td className="admin-secondary-cell">
+                          {stock.sector}
+                        </td>
+
+                        <td className="admin-money-cell">
                           {formatCurrency(stock.currentPrice)}
                         </td>
+
                         <td>
                           <span
-                            className={`badge ${
-                              stock.isActive
-                                ? 'bg-success'
-                                : 'bg-secondary'
+                            className={`admin-status-badge ${
+                              stock.isActive ? 'status-active' : 'status-inactive'
                             }`}
                           >
+                            <i className="bi bi-circle-fill"></i>
                             {stock.isActive ? 'Active' : 'Inactive'}
                           </span>
                         </td>
@@ -248,7 +278,7 @@ function AdminDashboard() {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan="5" className="text-center text-muted py-4">
+                      <td colSpan="5" className="admin-empty">
                         No stocks found.
                       </td>
                     </tr>
@@ -256,12 +286,23 @@ function AdminDashboard() {
                 </tbody>
               </table>
             </div>
-          </div>
+          </section>
 
-          <div className="alert alert-info border-0 mt-4 mb-0">
-            <i className="bi bi-info-circle me-2"></i>
-            TradeNest is a virtual stock trading platform. All balances and
-            transactions use simulated money.
+          {/* Platform information */}
+          <div className="admin-info-banner">
+            <div className="admin-info-icon">
+              <i className="bi bi-shield-check"></i>
+            </div>
+
+            <div>
+              <h3>TradeNest Virtual Trading Environment</h3>
+              <p>
+                All balances and transactions use simulated money.
+                No real financial transactions take place.
+              </p>
+            </div>
+
+            <span className="admin-demo-tag">DEMO PLATFORM</span>
           </div>
         </>
       )}

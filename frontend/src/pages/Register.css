@@ -1,0 +1,74 @@
+
+.tn-register-card {
+  max-width: 1100px;
+  min-height: 700px;
+}
+
+.tn-register-card .tn-auth-form-panel {
+  padding: 38px 55px;
+}
+
+.tn-register-card .tn-auth-form-content {
+  max-width: 420px;
+}
+
+.tn-register-card .tn-auth-form-content h2 {
+  font-size: 28px;
+}
+
+.tn-register-card .tn-auth-subtitle {
+  margin-bottom: 24px;
+}
+
+.tn-register-card .tn-auth-field {
+  margin-bottom: 16px;
+}
+
+.tn-register-card .tn-auth-input-wrap {
+  min-height: 49px;
+}
+
+.tn-register-card .tn-auth-input-wrap input {
+  height: 47px;
+}
+
+.tn-register-card .tn-auth-submit {
+  margin-top: 7px;
+  min-height: 51px;
+}
+
+.tn-register-card .tn-auth-divider {
+  margin-top: 23px;
+}
+
+.tn-register-card .tn-auth-switch {
+  margin-top: 15px;
+}
+
+.tn-register-card .tn-auth-security {
+  margin-top: 24px;
+}
+
+@media (max-width: 850px) {
+  .tn-register-card .tn-auth-form-panel {
+    padding: 35px 28px;
+  }
+}
+
+@media (max-width: 650px) {
+  .tn-register-card {
+    min-height: auto;
+  }
+
+  .tn-register-card .tn-auth-form-panel {
+    padding: 30px 23px;
+  }
+
+  .tn-register-card .tn-auth-form-content h2 {
+    font-size: 25px;
+  }
+
+  .tn-register-card .tn-auth-security {
+    margin-top: 25px;
+  }
+}

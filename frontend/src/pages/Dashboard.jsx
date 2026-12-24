@@ -25,11 +25,8 @@ function Dashboard() {
             api.get('/transactions'),
           ]);
 
-        // Extract portfolio data from the correct nested response
         setPortfolio(portfolioResponse.data.portfolio || null);
-
         setStocks(stocksResponse.data.stocks || []);
-
         setTransactions(
           transactionsResponse.data.transactions?.slice(0, 5) || []
         );
@@ -57,257 +54,247 @@ function Dashboard() {
     portfolio?.summary?.totalProfitLoss || 0
   );
 
+  const stats = [
+    {
+      label: 'Virtual Balance',
+      value: formatCurrency(user?.virtualBalance),
+      icon: 'bi-wallet2',
+      variant: 'blue',
+      note: 'Available to trade',
+    },
+    {
+      label: 'Portfolio Value',
+      value: formatCurrency(portfolio?.summary?.totalCurrentValue),
+      icon: 'bi-pie-chart',
+      variant: 'purple',
+      note: 'Current holdings value',
+    },
+    {
+      label: 'Total Invested',
+      value: formatCurrency(portfolio?.summary?.totalInvested),
+      icon: 'bi-currency-rupee',
+      variant: 'cyan',
+      note: 'Capital deployed',
+    },
+    {
+      label: 'Total Profit / Loss',
+      value: formatCurrency(profitLoss),
+      icon: 'bi-graph-up-arrow',
+      variant: profitLoss >= 0 ? 'green' : 'red',
+      note: profitLoss >= 0 ? 'Overall gain' : 'Overall loss',
+      positive: profitLoss >= 0,
+    },
+  ];
+
   return (
     <div className="dashboard-page">
-      <div>
-        {/* Dashboard Header */}
-        <div className="dashboard-header">
-          <div>
-            <h2 className="dashboard-title">Dashboard</h2>
-            <p className="dashboard-subtitle">
-              Your virtual trading overview
-            </p>
-          </div>
-
-          <Link to="/stocks" className="btn btn-primary">
-            <i className="bi bi-search me-2"></i>
-            Explore Stocks
-          </Link>
+      <div className="dashboard-header">
+        <div>
+          <span className="dashboard-eyebrow">
+            <span className="dashboard-eyebrow-dot"></span>
+            YOUR TRADING SPACE
+          </span>
+          <h1 className="dashboard-title">
+            Welcome back{user?.fullName ? `, ${user.fullName.split(' ')[0]}` : ''}
+          </h1>
+          <p className="dashboard-subtitle">
+            Here's an overview of your virtual trading activity.
+          </p>
         </div>
 
-        {error && (
-          <div className="alert alert-warning" role="alert">
-            {error}
-          </div>
-        )}
+        <Link to="/stocks" className="dashboard-primary-btn">
+          <i className="bi bi-search"></i>
+          Explore Stocks
+          <i className="bi bi-arrow-up-right"></i>
+        </Link>
+      </div>
 
-        {loading ? (
-          <div className="text-center py-5">
-            <div className="spinner-border text-primary" role="status"></div>
-            <p className="text-muted mt-3">
-              Loading your dashboard...
-            </p>
-          </div>
-        ) : (
-          <>
-            {/* Summary Cards */}
-            <div className="row g-3 mb-4">
+      {error && (
+        <div className="dashboard-error" role="alert">
+          <i className="bi bi-exclamation-circle"></i>
+          {error}
+        </div>
+      )}
 
-              {/* Virtual Balance */}
-              <div className="col-md-6 col-xl-3">
-                <div className="dashboard-stat-card">
-                  <div className="dashboard-stat-label">
-                    Virtual Balance
-                  </div>
-
-                  <h4 className="dashboard-stat-value">
-                    {formatCurrency(user?.virtualBalance)}
-                  </h4>
-
-                  <div className="dashboard-stat-icon">
-                    <i className="bi bi-wallet2"></i>
-                  </div>
-                </div>
-              </div>
-
-              {/* Portfolio Value */}
-              <div className="col-md-6 col-xl-3">
-                <div className="dashboard-stat-card">
-                  <div className="dashboard-stat-label">
-                    Portfolio Value
-                  </div>
-
-                  <h4 className="dashboard-stat-value">
-                    {formatCurrency(
-                      portfolio?.summary?.totalCurrentValue
-                    )}
-                  </h4>
-
-                  <div className="dashboard-stat-icon">
-                    <i className="bi bi-pie-chart"></i>
-                  </div>
-                </div>
-              </div>
-
-              {/* Total Invested */}
-              <div className="col-md-6 col-xl-3">
-                <div className="dashboard-stat-card">
-                  <div className="dashboard-stat-label">
-                    Total Invested
-                  </div>
-
-                  <h4 className="dashboard-stat-value">
-                    {formatCurrency(
-                      portfolio?.summary?.totalInvested
-                    )}
-                  </h4>
-
-                  <div className="dashboard-stat-icon">
-                    <i className="bi bi-currency-rupee"></i>
-                  </div>
-                </div>
-              </div>
-
-              {/* Total Profit / Loss */}
-              <div className="col-md-6 col-xl-3">
-                <div className="dashboard-stat-card">
-                  <div className="dashboard-stat-label">
-                    Total Profit / Loss
-                  </div>
-
-                  <h4
-                    className={`dashboard-stat-value ${
-                      profitLoss >= 0
-                        ? 'text-success'
-                        : 'text-danger'
-                    }`}
-                  >
-                    {formatCurrency(profitLoss)}
-                  </h4>
-
-                  <div className="dashboard-stat-icon">
-                    <i className="bi bi-graph-up-arrow"></i>
-                  </div>
-                </div>
-              </div>
-
+      {loading ? (
+        <div className="dashboard-loading">
+          <div className="spinner-border text-primary" role="status"></div>
+          <p>Preparing your trading overview...</p>
+        </div>
+      ) : (
+        <>
+          <div className="dashboard-section-heading">
+            <div>
+              <h2>Portfolio Overview</h2>
+              <p>Your virtual investment summary</p>
             </div>
+            <span className="dashboard-live-label">
+              <span></span> ACCOUNT SUMMARY
+            </span>
+          </div>
 
-            {/* Stocks and Transactions */}
-            <div className="row g-4">
+          <div className="dashboard-stat-grid">
+            {stats.map((stat) => (
+              <div
+                className={`dashboard-stat-card ${stat.variant}`}
+                key={stat.label}
+              >
+                <div className="dashboard-stat-top">
+                  <span className="dashboard-stat-label">{stat.label}</span>
+                  <span className="dashboard-stat-icon">
+                    <i className={`bi ${stat.icon}`}></i>
+                  </span>
+                </div>
 
-              {/* Available Stocks */}
-              <div className="col-lg-7">
-                <div className="dashboard-section-card">
-                  <div className="dashboard-section-header">
-                    <h5 className="dashboard-section-title">
-                      Available Stocks
-                    </h5>
+                <h3 className={stat.positive === false ? 'negative-value' : ''}>
+                  {stat.value}
+                </h3>
 
-                    <Link to="/stocks" className="text-decoration-none">
-                      View All
-                    </Link>
-                  </div>
-
-                  <div className="table-responsive">
-                    <table className="table table-hover align-middle mb-0">
-                      <thead className="table-light">
-                        <tr>
-                          <th>Stock</th>
-                          <th>Sector</th>
-                          <th>Price</th>
-                        </tr>
-                      </thead>
-
-                      <tbody>
-                        {stocks.length > 0 ? (
-                          stocks.slice(0, 5).map((stock) => (
-                            <tr key={stock._id}>
-                              <td>
-                                <div className="fw-semibold">
-                                  {stock.symbol}
-                                </div>
-
-                                <small className="text-muted">
-                                  {stock.companyName}
-                                </small>
-                              </td>
-
-                              <td>{stock.sector}</td>
-
-                              <td className="fw-semibold">
-                                {formatCurrency(stock.currentPrice)}
-                              </td>
-                            </tr>
-                          ))
-                        ) : (
-                          <tr>
-                            <td
-                              colSpan="3"
-                              className="text-center text-muted py-4"
-                            >
-                              No stocks available.
-                            </td>
-                          </tr>
-                        )}
-                      </tbody>
-                    </table>
-                  </div>
+                <div className="dashboard-stat-note">
+                  <i className="bi bi-dot"></i>
+                  {stat.note}
                 </div>
               </div>
+            ))}
+          </div>
 
-              {/* Recent Transactions */}
-              <div className="col-lg-5">
-                <div className="dashboard-section-card">
-                  <div className="dashboard-section-header">
-                    <h5 className="dashboard-section-title">
-                      Recent Transactions
-                    </h5>
-                  </div>
+          <div className="dashboard-content-grid">
+            <section className="dashboard-section-card dashboard-stocks-panel">
+              <div className="dashboard-section-header">
+                <div>
+                  <span className="dashboard-panel-eyebrow">MARKET EXPLORER</span>
+                  <h2>Available Stocks</h2>
+                  <p>Discover stocks available for virtual trading.</p>
+                </div>
+                <Link to="/stocks" className="dashboard-view-link">
+                  View All <i className="bi bi-arrow-up-right"></i>
+                </Link>
+              </div>
 
-                  <div className="p-3">
-                    {transactions.length > 0 ? (
-                      transactions.map((transaction) => (
-                        <div
-                          key={transaction._id || transaction.id}
-                          className="d-flex justify-content-between align-items-center border-bottom py-3"
-                        >
-                          <div>
-                            <div className="fw-semibold">
-                              {transaction.stock?.symbol || 'Stock'}
+              <div className="table-responsive">
+                <table className="dashboard-table">
+                  <thead>
+                    <tr>
+                      <th>STOCK</th>
+                      <th>SECTOR</th>
+                      <th className="text-end">CURRENT PRICE</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {stocks.length > 0 ? (
+                      stocks.slice(0, 5).map((stock) => (
+                        <tr key={stock._id}>
+                          <td>
+                            <div className="dashboard-stock-cell">
+                              <span className="dashboard-stock-symbol">
+                                {stock.symbol?.slice(0, 2)}
+                              </span>
+                              <div>
+                                <strong>{stock.symbol}</strong>
+                                <span>{stock.companyName}</span>
+                              </div>
                             </div>
-
-                            <small className="text-muted">
-                              {new Date(
-                                transaction.createdAt
-                              ).toLocaleDateString('en-IN')}
-                            </small>
-                          </div>
-
-                          <div className="text-end">
-                            <span
-                              className={`badge ${
-                                transaction.type === 'BUY'
-                                  ? 'bg-success'
-                                  : 'bg-danger'
-                              }`}
-                            >
-                              {transaction.type}
+                          </td>
+                          <td>
+                            <span className="dashboard-sector">
+                              {stock.sector}
                             </span>
-
-                            <div className="small fw-semibold mt-1">
-                              {formatCurrency(transaction.totalAmount)}
-                            </div>
-                          </div>
-                        </div>
+                          </td>
+                          <td className="text-end dashboard-price">
+                            {formatCurrency(stock.currentPrice)}
+                          </td>
+                        </tr>
                       ))
                     ) : (
-                      <p className="text-muted text-center py-4 mb-0">
-                        No transactions yet.
-                      </p>
+                      <tr>
+                        <td colSpan="3" className="dashboard-empty">
+                          <i className="bi bi-inbox"></i>
+                          No stocks available.
+                        </td>
+                      </tr>
                     )}
-
-                    <Link
-                      to="/transactions"
-                      className="btn btn-outline-primary btn-sm w-100 mt-3"
-                    >
-                      View Transaction History
-                    </Link>
-                  </div>
-                </div>
+                  </tbody>
+                </table>
               </div>
 
-            </div>
+              <div className="dashboard-panel-footer">
+                <span>
+                  <i className="bi bi-bar-chart-line"></i>
+                  Showing {Math.min(stocks.length, 5)} of {stocks.length} stocks
+                </span>
+                <Link to="/stocks">Explore market <i className="bi bi-arrow-right"></i></Link>
+              </div>
+            </section>
 
-            {/* Educational Disclaimer */}
-            <div className="alert alert-info border-0 mt-4 mb-0">
-              <i className="bi bi-info-circle me-2"></i>
-              TradeNest uses virtual money and sample stock prices for
-              educational practice. No real trades are executed.
+            <section className="dashboard-section-card dashboard-transactions-panel">
+              <div className="dashboard-section-header">
+                <div>
+                  <span className="dashboard-panel-eyebrow">ACCOUNT ACTIVITY</span>
+                  <h2>Recent Transactions</h2>
+                  <p>Your latest virtual trades.</p>
+                </div>
+                <span className="dashboard-activity-icon">
+                  <i className="bi bi-arrow-left-right"></i>
+                </span>
+              </div>
+
+              <div className="dashboard-transaction-list">
+                {transactions.length > 0 ? (
+                  transactions.map((transaction) => (
+                    <div
+                      key={transaction._id || transaction.id}
+                      className="dashboard-transaction"
+                    >
+                      <div className={`dashboard-transaction-icon ${transaction.type === 'BUY' ? 'buy' : 'sell'}`}>
+                        <i className={`bi ${transaction.type === 'BUY' ? 'bi-arrow-down-left' : 'bi-arrow-up-right'}`}></i>
+                      </div>
+
+                      <div className="dashboard-transaction-info">
+                        <strong>{transaction.stock?.symbol || 'Stock'}</strong>
+                        <span>
+                          {new Date(transaction.createdAt).toLocaleDateString('en-IN')}
+                        </span>
+                      </div>
+
+                      <div className="dashboard-transaction-amount">
+                        <span className={`dashboard-trade-badge ${transaction.type === 'BUY' ? 'buy' : 'sell'}`}>
+                          {transaction.type}
+                        </span>
+                        <strong>{formatCurrency(transaction.totalAmount)}</strong>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <div className="dashboard-transaction-empty">
+                    <i className="bi bi-receipt"></i>
+                    <strong>No transactions yet</strong>
+                    <span>Your virtual trades will appear here.</span>
+                  </div>
+                )}
+              </div>
+
+              <Link to="/transactions" className="dashboard-history-btn">
+                View Transaction History
+                <i className="bi bi-arrow-right"></i>
+              </Link>
+            </section>
+          </div>
+
+          <div className="dashboard-disclaimer">
+            <span className="dashboard-disclaimer-icon">
+              <i className="bi bi-info-circle"></i>
+            </span>
+            <div>
+              <strong>Educational Trading Environment</strong>
+              <p>
+                TradeNest uses virtual money and sample stock prices for
+                educational practice. No real trades are executed.
+              </p>
             </div>
-          </>
-        )}
-      </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

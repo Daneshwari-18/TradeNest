@@ -42,40 +42,46 @@ function Stocks() {
       style: 'currency',
       currency: 'INR',
       maximumFractionDigits: 2,
-    }).format(amount || 0);
+    }).format(Number(amount) || 0);
 
   return (
     <div className="stocks-page">
-
-      {/* Page Header */}
       <div className="stocks-header">
         <div>
-          <div className="stocks-eyebrow">
-            <i className="bi bi-graph-up-arrow me-2"></i>
+          <span className="stocks-eyebrow">
+            <i className="bi bi-graph-up-arrow"></i>
             VIRTUAL MARKETPLACE
-          </div>
+          </span>
 
-          <h2 className="stocks-title">Explore Stocks</h2>
+          <h1 className="stocks-title">Explore Stocks</h1>
 
           <p className="stocks-subtitle">
-            Discover companies and explore sample stock prices.
+            Discover companies, compare sample prices and explore
+            virtual trading opportunities.
           </p>
         </div>
 
         <div className="stocks-count-card">
-          <i className="bi bi-bar-chart-line"></i>
+          <span className="stocks-count-icon">
+            <i className="bi bi-bar-chart-line"></i>
+          </span>
           <div>
-            <h4>{stocks.length}</h4>
+            <h3>{stocks.length}</h3>
             <span>Available Stocks</span>
           </div>
         </div>
       </div>
 
-      {/* Search Section */}
       <div className="stocks-search-card">
         <div className="stocks-search-heading">
-          <h5>Find Your Stocks</h5>
-          <span>Search by company, symbol or sector</span>
+          <div>
+            <span className="stocks-panel-eyebrow">MARKET SEARCH</span>
+            <h2>Find Your Stocks</h2>
+            <p>Search by company name, stock symbol or sector.</p>
+          </div>
+          <span className="stocks-search-decoration">
+            <i className="bi bi-search"></i>
+          </span>
         </div>
 
         <div className="stocks-search-input">
@@ -102,15 +108,13 @@ function Stocks() {
         </div>
       </div>
 
-      {/* Error Message */}
       {error && (
-        <div className="alert alert-danger" role="alert">
-          <i className="bi bi-exclamation-circle me-2"></i>
+        <div className="stocks-error" role="alert">
+          <i className="bi bi-exclamation-circle"></i>
           {error}
         </div>
       )}
 
-      {/* Stocks Table */}
       {loading ? (
         <div className="stocks-loading">
           <div className="spinner-border text-primary" role="status"></div>
@@ -118,14 +122,15 @@ function Stocks() {
         </div>
       ) : (
         <div className="stocks-table-card">
-
           <div className="stocks-table-header">
             <div>
-              <h5>Market Overview</h5>
-              <p>Explore available companies and their prices</p>
+              <span className="stocks-panel-eyebrow">MARKET DIRECTORY</span>
+              <h2>Market Overview</h2>
+              <p>Explore available companies and their sample prices.</p>
             </div>
 
             <span className="stocks-result-count">
+              <i className="bi bi-grid-3x3-gap"></i>
               {filteredStocks.length} Results
             </span>
           </div>
@@ -134,13 +139,13 @@ function Stocks() {
             <table className="table stocks-table align-middle mb-0">
               <thead>
                 <tr>
-                  <th>Company</th>
-                  <th>Symbol</th>
-                  <th>Sector</th>
-                  <th>Current Price</th>
-                  <th>Previous Close</th>
-                  <th>Price Change</th>
-                  <th>Action</th>
+                  <th>COMPANY</th>
+                  <th>SYMBOL</th>
+                  <th>SECTOR</th>
+                  <th>CURRENT PRICE</th>
+                  <th>PREVIOUS CLOSE</th>
+                  <th>PRICE CHANGE</th>
+                  <th>ACTION</th>
                 </tr>
               </thead>
 
@@ -148,19 +153,23 @@ function Stocks() {
                 {filteredStocks.length > 0 ? (
                   filteredStocks.map((stock) => {
                     const change =
-                      stock.currentPrice - stock.previousClose;
+                      Number(stock.currentPrice) -
+                      Number(stock.previousClose);
 
                     const isPositive = change >= 0;
 
                     return (
                       <tr key={stock._id}>
                         <td>
-                          <div className="stocks-company-name">
-                            {stock.companyName}
+                          <div className="stocks-company-cell">
+                            <span className="stocks-company-avatar">
+                              {stock.symbol?.slice(0, 2)}
+                            </span>
+                            <div>
+                              <strong>{stock.companyName}</strong>
+                              <span>Listed Company</span>
+                            </div>
                           </div>
-                          <small className="text-muted">
-                            Listed Company
-                          </small>
                         </td>
 
                         <td>
@@ -196,7 +205,7 @@ function Stocks() {
                                 isPositive
                                   ? 'bi-arrow-up-right'
                                   : 'bi-arrow-down-right'
-                              } me-1`}
+                              }`}
                             ></i>
                             {formatCurrency(Math.abs(change))}
                           </span>
@@ -208,7 +217,7 @@ function Stocks() {
                             className="stocks-view-btn"
                           >
                             View Details
-                            <i className="bi bi-arrow-right ms-2"></i>
+                            <i className="bi bi-arrow-up-right"></i>
                           </Link>
                         </td>
                       </tr>
@@ -218,12 +227,17 @@ function Stocks() {
                   <tr>
                     <td colSpan="7">
                       <div className="stocks-empty-state">
-                        <i className="bi bi-search"></i>
-                        <h6>No matching stocks found</h6>
-                        <p>Try searching with another company or symbol.</p>
+                        <span>
+                          <i className="bi bi-search"></i>
+                        </span>
+                        <h3>No matching stocks found</h3>
+                        <p>
+                          Try searching with another company or symbol.
+                        </p>
                         {search && (
                           <button
-                            className="btn btn-outline-primary btn-sm"
+                            type="button"
+                            className="stocks-empty-clear"
                             onClick={() => setSearch('')}
                           >
                             Clear Search
@@ -239,9 +253,10 @@ function Stocks() {
         </div>
       )}
 
-      {/* Educational Disclaimer */}
       <div className="stocks-disclaimer">
-        <i className="bi bi-info-circle-fill"></i>
+        <span className="stocks-disclaimer-icon">
+          <i className="bi bi-info-circle"></i>
+        </span>
         <div>
           <strong>Educational Practice Only</strong>
           <p>
@@ -250,7 +265,6 @@ function Stocks() {
           </p>
         </div>
       </div>
-
     </div>
   );
 }

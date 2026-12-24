@@ -53,75 +53,140 @@ function Watchlist() {
     }).format(Number(amount) || 0);
 
   return (
-    <div className="container watchlist-page">
+    <div className="watchlist-page">
+
+      {/* Header */}
       <div className="watchlist-header">
         <div>
-          <h2>My Watchlist</h2>
+          <div className="watchlist-eyebrow">
+            <i className="bi bi-bookmark-star-fill"></i>
+            YOUR PERSONAL COLLECTION
+          </div>
+
+          <h1>My Watchlist</h1>
+
           <p>Keep track of stocks you are interested in.</p>
         </div>
 
-        <Link to="/stocks" className="btn btn-primary">
-          <i className="bi bi-plus-lg me-2"></i>
+        <Link to="/stocks" className="watchlist-explore-btn">
+          <i className="bi bi-plus-lg"></i>
           Explore Stocks
         </Link>
       </div>
 
+      {/* Feedback */}
       {message && (
-        <div className="alert alert-success alert-dismissible fade show">
-          <i className="bi bi-check-circle me-2"></i>
-          {message}
+        <div className="watchlist-message" role="status">
+          <i className="bi bi-check-circle-fill"></i>
+          <span>{message}</span>
+
           <button
             type="button"
-            className="btn-close"
             onClick={() => setMessage('')}
-            aria-label="Close"
-          ></button>
+            aria-label="Close message"
+          >
+            <i className="bi bi-x-lg"></i>
+          </button>
         </div>
       )}
 
-      {error && <div className="alert alert-danger">{error}</div>}
+      {error && (
+        <div className="watchlist-error" role="alert">
+          <i className="bi bi-exclamation-circle-fill"></i>
+          {error}
+        </div>
+      )}
 
+      {/* Loading */}
       {loading ? (
         <div className="watchlist-loading">
-          <div className="spinner-border text-primary"></div>
-          <p className="mt-3 mb-0">Loading watchlist...</p>
+          <div className="spinner-border" role="status"></div>
+          <p>Loading your saved stocks...</p>
         </div>
       ) : stocks.length === 0 ? (
+
+        /* Empty State */
         <div className="watchlist-card watchlist-empty">
-          <i className="bi bi-bookmark-star watchlist-empty-icon"></i>
-          <h5>Your watchlist is empty</h5>
+          <div className="watchlist-empty-icon">
+            <i className="bi bi-bookmark-star"></i>
+          </div>
+
+          <span className="watchlist-empty-eyebrow">
+            YOUR WATCHLIST
+          </span>
+
+          <h3>Your watchlist is empty</h3>
+
           <p>
-            Add stocks to your watchlist to keep track of them here.
+            Save stocks that interest you and keep an eye on their prices
+            from one convenient place.
           </p>
-          <Link to="/stocks" className="btn btn-primary">
+
+          <Link to="/stocks" className="watchlist-explore-btn">
+            <i className="bi bi-search"></i>
             Browse Stocks
           </Link>
         </div>
+
       ) : (
         <>
-          <div className="watchlist-info-card">
-            <div>
-              <p className="watchlist-info-label">Saved Stocks</p>
-              <h3 className="watchlist-info-value">{stocks.length}</h3>
+          {/* Overview */}
+          <div className="watchlist-overview">
+            <div className="watchlist-info-card">
+              <div>
+                <span className="watchlist-info-label">
+                  SAVED STOCKS
+                </span>
+
+                <h2 className="watchlist-info-value">
+                  {stocks.length}
+                </h2>
+
+                <p>Stocks in your personal collection</p>
+              </div>
+
+              <div className="watchlist-info-icon">
+                <i className="bi bi-bookmark-star-fill"></i>
+              </div>
             </div>
 
-            <i className="bi bi-bookmark-star fs-2 text-primary"></i>
+            <div className="watchlist-tip-card">
+              <div className="watchlist-tip-icon">
+                <i className="bi bi-lightbulb"></i>
+              </div>
+
+              <div>
+                <h4>Keep an eye on the market</h4>
+                <p>
+                  Monitor saved stock prices and open their details
+                  whenever you want.
+                </p>
+              </div>
+            </div>
           </div>
 
+          {/* Saved Stocks */}
           <div className="watchlist-card">
             <div className="watchlist-card-header">
               <div>
-                <h5>Saved Stocks</h5>
+                <div className="watchlist-eyebrow">
+                  <i className="bi bi-collection"></i>
+                  YOUR SELECTION
+                </div>
+
+                <h3>Saved Stocks</h3>
+
                 <p>Your personally selected stocks.</p>
               </div>
 
-              <span className="badge bg-light text-dark border">
+              <span className="watchlist-count-badge">
+                <i className="bi bi-bookmark-check"></i>
                 {stocks.length} Stocks
               </span>
             </div>
 
             <div className="table-responsive">
-              <table className="table table-hover align-middle watchlist-table">
+              <table className="table align-middle watchlist-table">
                 <thead>
                   <tr>
                     <th>Stock</th>
@@ -142,7 +207,11 @@ function Watchlist() {
                         </div>
                       </td>
 
-                      <td>{stock.companyName}</td>
+                      <td>
+                        <div className="watchlist-company">
+                          {stock.companyName}
+                        </div>
+                      </td>
 
                       <td>
                         <span className="watchlist-sector">
@@ -154,7 +223,7 @@ function Watchlist() {
                         {formatCurrency(stock.currentPrice)}
                       </td>
 
-                      <td>
+                      <td className="watchlist-previous-price">
                         {formatCurrency(stock.previousClose)}
                       </td>
 
@@ -162,20 +231,20 @@ function Watchlist() {
                         <div className="watchlist-actions">
                           <Link
                             to={`/stocks/${stock._id}`}
-                            className="btn btn-sm btn-outline-primary"
+                            className="watchlist-view-btn"
                           >
-                            <i className="bi bi-eye me-1"></i>
+                            <i className="bi bi-eye"></i>
                             View
                           </Link>
 
                           <button
                             type="button"
-                            className="btn btn-sm btn-outline-danger"
+                            className="watchlist-remove-btn"
                             onClick={() => removeStock(stock._id)}
                             title="Remove from watchlist"
                             aria-label={`Remove ${stock.symbol} from watchlist`}
                           >
-                            <i className="bi bi-trash"></i>
+                            <i className="bi bi-trash3"></i>
                           </button>
                         </div>
                       </td>
@@ -184,13 +253,14 @@ function Watchlist() {
                 </tbody>
               </table>
             </div>
+
+            <div className="watchlist-table-footer">
+              <i className="bi bi-info-circle-fill"></i>
+              Prices are based on the sample stock data available in TradeNest.
+            </div>
           </div>
         </>
       )}
-
-      <p className="watchlist-footer">
-        Watchlist prices are based on the sample stock data available in TradeNest.
-      </p>
     </div>
   );
 }

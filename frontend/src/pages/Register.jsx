@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import './auth.css';
+import './Register.css';
 
 function Register() {
   const navigate = useNavigate();
@@ -60,99 +62,117 @@ function Register() {
   };
 
   return (
-    <div className="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-light py-5">
-      <div
-        className="card border-0 shadow-lg rounded-4 overflow-hidden"
-        style={{ maxWidth: '950px', width: '100%' }}
-      >
-        <div className="row g-0">
-          <div className="col-md-5 bg-primary text-white d-flex flex-column justify-content-center p-5">
-            <h1 className="fw-bold mb-3">
-              <i className="bi bi-graph-up-arrow me-2"></i>
-              TradeNest
-            </h1>
+    <div className="tn-auth-page">
+      <div className="tn-auth-card tn-register-card">
+        <div className="tn-auth-brand-panel">
+          <div className="tn-auth-brand">
+            <span className="tn-auth-logo">
+              <i className="bi bi-graph-up-arrow"></i>
+            </span>
+            <span>TradeNest</span>
+          </div>
 
-            <h3 className="fw-semibold mb-3">
-              Start building your trading skills.
-            </h3>
+          <div className="tn-auth-brand-content">
+            <span className="tn-auth-eyebrow">YOUR TRADING JOURNEY STARTS HERE</span>
 
-            <p className="text-white-50">
-              Create your account and receive virtual funds to practice
-              buying and selling stocks in a simulated environment.
+            <h1>Turn curiosity into confidence.</h1>
+
+            <p>
+              Create your account and explore the world of stock trading
+              through a safe virtual trading experience.
             </p>
 
-            <div className="mt-4">
-              <i className="bi bi-wallet2 fs-1"></i>
-              <p className="small mt-2 mb-0">
-                Start with ₹1,00,000 in virtual money.
-              </p>
+            <div className="tn-auth-feature">
+              <span className="tn-auth-feature-icon">
+                <i className="bi bi-wallet2"></i>
+              </span>
+              <div>
+                <strong>₹1,00,000 virtual starting balance</strong>
+                <span>Learn to trade without risking real money.</span>
+              </div>
             </div>
           </div>
 
-          <div className="col-md-7 p-4 p-md-5">
-            <h2 className="fw-bold mb-2">Create Account</h2>
-            <p className="text-muted mb-4">
-              Register to get started with TradeNest.
+          <div className="tn-auth-brand-footer">
+            TRADE SMARTER. LEARN BETTER.
+          </div>
+        </div>
+
+        <div className="tn-auth-form-panel">
+          <div className="tn-auth-mobile-brand">
+            <span className="tn-auth-logo">
+              <i className="bi bi-graph-up-arrow"></i>
+            </span>
+            <strong>TradeNest</strong>
+          </div>
+
+          <div className="tn-auth-form-content">
+            <span className="tn-auth-eyebrow">GET STARTED</span>
+            <h2>Create your account</h2>
+            <p className="tn-auth-subtitle">
+              Join TradeNest and start practicing today.
             </p>
 
             {error && (
-              <div className="alert alert-danger" role="alert">
+              <div className="tn-auth-error" role="alert">
+                <i className="bi bi-exclamation-circle"></i>
                 {error}
               </div>
             )}
 
             <form onSubmit={handleSubmit}>
-              <div className="mb-3">
-                <label htmlFor="fullName" className="form-label fw-semibold">
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  className="form-control"
-                  id="fullName"
-                  name="fullName"
-                  placeholder="Enter your full name"
-                  value={formData.fullName}
-                  onChange={handleChange}
-                  required
-                />
+              <div className="tn-auth-field">
+                <label htmlFor="fullName">Full Name</label>
+                <div className="tn-auth-input-wrap">
+                  <i className="bi bi-person"></i>
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Enter your full name"
+                    value={formData.fullName}
+                    onChange={handleChange}
+                    autoComplete="name"
+                    required
+                  />
+                </div>
               </div>
 
-              <div className="mb-3">
-                <label htmlFor="email" className="form-label fw-semibold">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  className="form-control"
-                  id="email"
-                  name="email"
-                  placeholder="Enter your email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                />
+              <div className="tn-auth-field">
+                <label htmlFor="email">Email Address</label>
+                <div className="tn-auth-input-wrap">
+                  <i className="bi bi-envelope"></i>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    value={formData.email}
+                    onChange={handleChange}
+                    autoComplete="email"
+                    required
+                  />
+                </div>
               </div>
 
-              <div className="mb-3">
-                <label htmlFor="password" className="form-label fw-semibold">
-                  Password
-                </label>
-                <div className="input-group">
+              <div className="tn-auth-field">
+                <label htmlFor="password">Password</label>
+                <div className="tn-auth-input-wrap">
+                  <i className="bi bi-lock"></i>
                   <input
                     type={showPassword ? 'text' : 'password'}
-                    className="form-control"
                     id="password"
                     name="password"
                     placeholder="Minimum 8 characters"
                     value={formData.password}
                     onChange={handleChange}
+                    autoComplete="new-password"
                     minLength={8}
                     required
                   />
                   <button
                     type="button"
-                    className="btn btn-outline-secondary"
+                    className="tn-auth-password-toggle"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
@@ -161,60 +181,58 @@ function Register() {
                 </div>
               </div>
 
-              <div className="mb-4">
-                <label
-                  htmlFor="confirmPassword"
-                  className="form-label fw-semibold"
-                >
-                  Confirm Password
-                </label>
-                <div className="input-group">
+              <div className="tn-auth-field">
+                <label htmlFor="confirmPassword">Confirm Password</label>
+                <div className="tn-auth-input-wrap">
+                  <i className="bi bi-shield-lock"></i>
                   <input
                     type={showConfirmPassword ? 'text' : 'password'}
-                    className="form-control"
                     id="confirmPassword"
                     name="confirmPassword"
                     placeholder="Re-enter your password"
                     value={formData.confirmPassword}
                     onChange={handleChange}
+                    autoComplete="new-password"
                     required
                   />
                   <button
                     type="button"
-                    className="btn btn-outline-secondary"
-                    onClick={() =>
-                      setShowConfirmPassword(!showConfirmPassword)
-                    }
+                    className="tn-auth-password-toggle"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     aria-label={
                       showConfirmPassword
                         ? 'Hide confirm password'
                         : 'Show confirm password'
                     }
                   >
-                    <i
-                      className={`bi ${
-                        showConfirmPassword ? 'bi-eye-slash' : 'bi-eye'
-                      }`}
-                    ></i>
+                    <i className={`bi ${showConfirmPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
                   </button>
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="btn btn-primary btn-lg w-100"
+                className="tn-auth-submit"
                 disabled={loading}
               >
                 {loading ? 'Creating Account...' : 'Create Account'}
+                {!loading && <i className="bi bi-arrow-right"></i>}
               </button>
             </form>
 
-            <p className="text-center text-muted mt-4 mb-0">
+            <div className="tn-auth-divider">
+              <span>ALREADY A MEMBER?</span>
+            </div>
+
+            <p className="tn-auth-switch">
               Already have an account?{' '}
-              <Link to="/login" className="fw-semibold text-decoration-none">
-                Sign In
-              </Link>
+              <Link to="/login">Sign In</Link>
             </p>
+
+            <div className="tn-auth-security">
+              <i className="bi bi-shield-lock"></i>
+              Your account is protected with secure authentication.
+            </div>
           </div>
         </div>
       </div>

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
+import './StockDetails.css';
 
 function StockDetails() {
   const { id } = useParams();
@@ -37,7 +38,7 @@ function StockDetails() {
       style: 'currency',
       currency: 'INR',
       maximumFractionDigits: 2,
-    }).format(amount || 0);
+    }).format(Number(amount) || 0);
 
   const handleTrade = async (type) => {
     setError('');
@@ -93,229 +94,235 @@ function StockDetails() {
 
   if (loading) {
     return (
-      <div className="text-center py-5">
+      <div className="stock-details-loading">
         <div className="spinner-border text-primary"></div>
-        <p className="text-muted mt-3">Loading stock details...</p>
+        <p>Loading stock details...</p>
       </div>
     );
   }
 
   if (!stock) {
     return (
-      <div className="container py-5">
-        <div className="alert alert-danger">
+      <div className="stock-details-page">
+        <div className="stock-details-error">
           {error || 'Stock not found.'}
         </div>
-        <Link to="/stocks" className="btn btn-primary">
+        <Link to="/stocks" className="stock-back-btn">
+          <i className="bi bi-arrow-left"></i>
           Back to Stocks
         </Link>
       </div>
     );
   }
 
-  const priceChange = stock.currentPrice - stock.previousClose;
+  const priceChange =
+    Number(stock.currentPrice) - Number(stock.previousClose);
+
   const isPositive = priceChange >= 0;
+  const estimatedValue =
+    Number(stock.currentPrice) * (Number(quantity) || 0);
+
+  const percentageChange = Number(stock.previousClose)
+    ? (priceChange / Number(stock.previousClose)) * 100
+    : 0;
 
   return (
-    <div className="min-vh-100 bg-light">
+    <div className="stock-details-page">
 
-      {/* Navigation */}
-      <nav className="navbar navbar-dark bg-primary shadow-sm">
-        <div className="container">
-          <Link to="/dashboard" className="navbar-brand fw-bold fs-4">
-            <i className="bi bi-graph-up-arrow me-2"></i>
-            TradeNest
-          </Link>
-
-          <Link to="/stocks" className="btn btn-outline-light btn-sm">
-            <i className="bi bi-arrow-left me-1"></i>
-            All Stocks
-          </Link>
-        </div>
-      </nav>
-
-      <main className="container py-4">
-
-        {/* Stock Header */}
-        <div className="mb-4">
-          <h2 className="fw-bold text-dark opacity-100">
-            {stock.companyName}
-          </h2>
-
-          <span className="badge bg-primary me-2">
-            {stock.symbol}
+      {/* Page Header */}
+      <div className="stock-details-header">
+        <div>
+          <span className="stock-details-eyebrow">
+            <i className="bi bi-bar-chart-line"></i>
+            MARKET INSTRUMENT
           </span>
 
-          <span className="text-secondary">
+          <div className="stock-details-title-row">
+            <h1>{stock.companyName}</h1>
+            <span className="stock-details-symbol">{stock.symbol}</span>
+          </div>
+
+          <p className="stock-details-subtitle">
+            <i className="bi bi-building"></i>
             {stock.sector}
-          </span>
+          </p>
         </div>
 
-        {/* Success Message */}
-        {message && (
-          <div className="alert alert-success">
-            <i className="bi bi-check-circle me-2"></i>
-            {message}
+        <Link to="/stocks" className="stock-back-btn">
+          <i className="bi bi-arrow-left"></i>
+          All Stocks
+        </Link>
+      </div>
+
+      {/* Notifications */}
+      {message && (
+        <div className="stock-details-success" role="status">
+          <i className="bi bi-check-circle-fill"></i>
+          {message}
+        </div>
+      )}
+
+      {error && (
+        <div className="stock-details-error" role="alert">
+          <i className="bi bi-exclamation-circle-fill"></i>
+          {error}
+        </div>
+      )}
+
+      <div className="stock-details-grid">
+
+        {/* Stock Information */}
+        <section className="stock-info-card">
+          <div className="stock-info-card-header">
+            <div>
+              <span className="stock-panel-eyebrow">PRICE OVERVIEW</span>
+              <h2>Stock Information</h2>
+            </div>
+
+            <span className="stock-info-icon">
+              <i className="bi bi-graph-up"></i>
+            </span>
           </div>
-        )}
 
-        {/* Error Message */}
-        {error && (
-          <div className="alert alert-danger">
-            <i className="bi bi-exclamation-circle me-2"></i>
-            {error}
+          <div className="stock-price-section">
+            <span className="stock-price-label">Current Sample Price</span>
+
+            <h2>{formatCurrency(stock.currentPrice)}</h2>
+
+            <span className={`stock-price-change ${isPositive ? 'positive' : 'negative'}`}>
+              <i className={`bi ${isPositive ? 'bi-arrow-up-right' : 'bi-arrow-down-right'}`}></i>
+              {formatCurrency(Math.abs(priceChange))}
+              <span>({percentageChange >= 0 ? '+' : ''}{percentageChange.toFixed(2)}%)</span>
+            </span>
+
+            <p>Compared with previous close</p>
           </div>
-        )}
 
-        <div className="row g-4">
+          <div className="stock-metrics-grid">
+            <div className="stock-metric">
+              <span>Previous Close</span>
+              <strong>{formatCurrency(stock.previousClose)}</strong>
+            </div>
 
-          {/* Stock Information */}
-          <div className="col-lg-7">
-            <div className="card border-0 shadow-sm">
-              <div className="card-body p-4">
+            <div className="stock-metric">
+              <span>Sector</span>
+              <strong>{stock.sector}</strong>
+            </div>
 
-                <h6 className="text-secondary fw-semibold">
-                  Current Sample Price
-                </h6>
+            <div className="stock-metric">
+              <span>Stock Symbol</span>
+              <strong>{stock.symbol}</strong>
+            </div>
 
-                <h2 className="fw-bold mb-2 text-dark opacity-100">
-                  {formatCurrency(stock.currentPrice)}
-                </h2>
-
-                <p className={isPositive ? 'text-success' : 'text-danger'}>
-                  <i
-                    className={`bi ${
-                      isPositive
-                        ? 'bi-arrow-up-right'
-                        : 'bi-arrow-down-right'
-                    } me-1`}
-                  ></i>
-
-                  {formatCurrency(Math.abs(priceChange))}
-                  {' compared with previous close'}
-                </p>
-
-                <hr />
-
-                {/* Additional Information */}
-                <div className="row g-3">
-
-                  <div className="col-6">
-                    <small className="text-secondary">
-                      Previous Close
-                    </small>
-
-                    <h6 className="fw-semibold mt-1 text-dark">
-                      {formatCurrency(stock.previousClose)}
-                    </h6>
-                  </div>
-
-                  <div className="col-6">
-                    <small className="text-secondary">
-                      Sector
-                    </small>
-
-                    <h6 className="fw-semibold mt-1 text-dark">
-                      {stock.sector}
-                    </h6>
-                  </div>
-
-                </div>
-
-                <hr />
-
-                {/* Company Description */}
-                <h5 className="fw-bold text-dark">
-                  About the Company
-                </h5>
-
-                <p className="text-secondary mb-0">
-                  {stock.description ||
-                    'No company description available.'}
-                </p>
-
-              </div>
+            <div className="stock-metric">
+              <span>Price Movement</span>
+              <strong className={isPositive ? 'metric-positive' : 'metric-negative'}>
+                {isPositive ? 'Positive' : 'Negative'}
+              </strong>
             </div>
           </div>
 
-          {/* Virtual Trading */}
-          <div className="col-lg-5">
-            <div className="card border-0 shadow-sm">
-              <div className="card-body p-4">
-
-                <h5 className="fw-bold text-dark mb-3">
-                  Virtual Trading
-                </h5>
-
-                <label
-                  htmlFor="quantity"
-                  className="form-label fw-semibold"
-                >
-                  Quantity
-                </label>
-
-                <input
-                  id="quantity"
-                  type="number"
-                  min="1"
-                  step="1"
-                  className="form-control mb-3"
-                  value={quantity}
-                  onChange={(e) => setQuantity(e.target.value)}
-                />
-
-                {/* Estimated Value */}
-                <div className="d-flex justify-content-between mb-3">
-                  <span className="text-secondary">
-                    Estimated Value
-                  </span>
-
-                  <strong className="text-dark">
-                    {formatCurrency(
-                      stock.currentPrice * (Number(quantity) || 0)
-                    )}
-                  </strong>
-                </div>
-
-                {/* Buy Button */}
-                <button
-                  className="btn btn-success w-100 mb-2"
-                  onClick={() => handleTrade('buy')}
-                  disabled={actionLoading}
-                >
-                  {actionLoading ? 'Processing...' : 'Buy Stock'}
-                </button>
-
-                {/* Sell Button */}
-                <button
-                  className="btn btn-danger w-100 mb-3"
-                  onClick={() => handleTrade('sell')}
-                  disabled={actionLoading}
-                >
-                  {actionLoading ? 'Processing...' : 'Sell Stock'}
-                </button>
-
-                {/* Watchlist Button */}
-                <button
-                  className="btn btn-outline-primary w-100"
-                  onClick={handleWatchlist}
-                  disabled={actionLoading}
-                >
-                  <i className="bi bi-bookmark-plus me-2"></i>
-                  Add to Watchlist
-                </button>
-
-                <p className="text-secondary small mt-3 mb-0">
-                  All transactions use virtual money. No real trades or
-                  payments are involved.
-                </p>
-
-              </div>
-            </div>
+          <div className="stock-company-description">
+            <span className="stock-panel-eyebrow">COMPANY PROFILE</span>
+            <h3>About the Company</h3>
+            <p>
+              {stock.description ||
+                'No company description available.'}
+            </p>
           </div>
 
-        </div>
-      </main>
+          <div className="stock-data-note">
+            <i className="bi bi-info-circle"></i>
+            Prices displayed here are sample values for educational
+            virtual trading practice.
+          </div>
+        </section>
+
+        {/* Virtual Trading */}
+        <section className="stock-trading-card">
+          <div className="stock-trading-header">
+            <div>
+              <span className="stock-panel-eyebrow">TRADE EXECUTION</span>
+              <h2>Virtual Trading</h2>
+              <p>Practice buying and selling with virtual money.</p>
+            </div>
+
+            <span className="stock-trading-icon">
+              <i className="bi bi-arrow-left-right"></i>
+            </span>
+          </div>
+
+          <div className="stock-trading-body">
+            <label htmlFor="quantity">Quantity</label>
+
+            <div className="stock-quantity-input">
+              <i className="bi bi-boxes"></i>
+              <input
+                id="quantity"
+                type="number"
+                min="1"
+                step="1"
+                value={quantity}
+                onChange={(e) => setQuantity(e.target.value)}
+              />
+              <span>Shares</span>
+            </div>
+
+            <div className="stock-estimated-value">
+              <div>
+                <span>Estimated Trade Value</span>
+                <small>{formatCurrency(stock.currentPrice)} × {Number(quantity) || 0} shares</small>
+              </div>
+
+              <strong>{formatCurrency(estimatedValue)}</strong>
+            </div>
+
+            <div className="stock-trade-buttons">
+              <button
+                type="button"
+                className="stock-buy-btn"
+                onClick={() => handleTrade('buy')}
+                disabled={actionLoading}
+              >
+                <i className="bi bi-arrow-down-left-circle"></i>
+                {actionLoading ? 'Processing...' : 'Buy Stock'}
+              </button>
+
+              <button
+                type="button"
+                className="stock-sell-btn"
+                onClick={() => handleTrade('sell')}
+                disabled={actionLoading}
+              >
+                <i className="bi bi-arrow-up-right-circle"></i>
+                {actionLoading ? 'Processing...' : 'Sell Stock'}
+              </button>
+            </div>
+
+            <div className="stock-trading-divider">
+              <span>OR</span>
+            </div>
+
+            <button
+              type="button"
+              className="stock-watchlist-btn"
+              onClick={handleWatchlist}
+              disabled={actionLoading}
+            >
+              <i className="bi bi-bookmark-plus"></i>
+              Add to Watchlist
+            </button>
+
+            <div className="stock-trading-disclaimer">
+              <i className="bi bi-shield-check"></i>
+              <p>
+                Safe practice environment. All transactions use virtual
+                money. No real trades or payments are involved.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

@@ -66,80 +66,162 @@ function Transactions() {
   ).length;
 
   return (
-    <div className="container transactions-page">
+    <div className="transactions-page">
+
+      {/* Header */}
       <div className="transactions-header">
         <div>
-          <h2>Transaction History</h2>
+          <div className="transactions-eyebrow">
+            <i className="bi bi-arrow-left-right"></i>
+            TRADING ACTIVITY
+          </div>
+
+          <h1>Transaction History</h1>
+
           <p>Track all your virtual stock purchases and sales.</p>
         </div>
 
-        <Link to="/stocks" className="btn btn-primary">
-          <i className="bi bi-plus-lg me-2"></i>
+        <Link to="/stocks" className="transactions-trade-btn">
+          <i className="bi bi-plus-lg"></i>
           Trade Stocks
         </Link>
       </div>
 
-      {error && <div className="alert alert-danger">{error}</div>}
+      {error && (
+        <div className="transactions-error" role="alert">
+          <i className="bi bi-exclamation-circle-fill"></i>
+          {error}
+        </div>
+      )}
 
       {loading ? (
         <div className="transactions-loading">
-          <div className="spinner-border text-primary"></div>
-          <p className="mt-3 mb-0">Loading transactions...</p>
+          <div className="spinner-border" role="status"></div>
+          <p>Loading transactions...</p>
         </div>
       ) : transactions.length === 0 ? (
         <div className="transactions-card transactions-empty">
-          <i className="bi bi-receipt transactions-empty-icon"></i>
-          <h5>No transactions yet</h5>
+          <div className="transactions-empty-icon">
+            <i className="bi bi-receipt"></i>
+          </div>
+
+          <span className="transactions-empty-eyebrow">
+            YOUR ACTIVITY
+          </span>
+
+          <h3>No transactions yet</h3>
+
           <p>
             Your virtual stock purchases and sales will appear here.
+            Start exploring stocks to make your first virtual trade.
           </p>
-          <Link to="/stocks" className="btn btn-primary">
+
+          <Link to="/stocks" className="transactions-trade-btn">
+            <i className="bi bi-search"></i>
             Explore Stocks
           </Link>
         </div>
       ) : (
         <>
+          {/* Summary */}
+          <div className="transactions-section-heading">
+            <div>
+              <h3>Trading Summary</h3>
+              <p>An overview of your trading activity</p>
+            </div>
+
+            <span className="transactions-count-label">
+              <i className="bi bi-receipt-cutoff"></i>
+              {transactions.length} Records
+            </span>
+          </div>
+
           <div className="transactions-summary">
+
             <div className="transaction-stat-card">
-              <p className="transaction-stat-label">Total Transactions</p>
+              <div className="transaction-stat-top">
+                <span className="transaction-stat-label">
+                  Total Transactions
+                </span>
+
+                <div className="transaction-stat-icon stat-icon-blue">
+                  <i className="bi bi-arrow-left-right"></i>
+                </div>
+              </div>
+
               <h3 className="transaction-stat-value">
                 {transactions.length}
               </h3>
+
+              <p className="transaction-stat-caption">
+                All recorded virtual trades
+              </p>
             </div>
 
             <div className="transaction-stat-card">
-              <p className="transaction-stat-label">
-                Total Buy Amount ({buyCount} buys)
-              </p>
+              <div className="transaction-stat-top">
+                <span className="transaction-stat-label">
+                  Total Buy Amount
+                </span>
+
+                <div className="transaction-stat-icon stat-icon-green">
+                  <i className="bi bi-cart-plus"></i>
+                </div>
+              </div>
+
               <h3 className="transaction-stat-value">
                 {formatCurrency(totalBuys)}
               </h3>
+
+              <p className="transaction-stat-caption">
+                {buyCount} {buyCount === 1 ? 'purchase' : 'purchases'} recorded
+              </p>
             </div>
 
             <div className="transaction-stat-card">
-              <p className="transaction-stat-label">
-                Total Sell Amount ({sellCount} sells)
-              </p>
+              <div className="transaction-stat-top">
+                <span className="transaction-stat-label">
+                  Total Sell Amount
+                </span>
+
+                <div className="transaction-stat-icon stat-icon-red">
+                  <i className="bi bi-cart-dash"></i>
+                </div>
+              </div>
+
               <h3 className="transaction-stat-value">
                 {formatCurrency(totalSells)}
               </h3>
+
+              <p className="transaction-stat-caption">
+                {sellCount} {sellCount === 1 ? 'sale' : 'sales'} recorded
+              </p>
             </div>
+
           </div>
 
+          {/* Transaction Table */}
           <div className="transactions-card">
+
             <div className="transactions-card-header">
               <div>
-                <h5>All Transactions</h5>
+                <div className="transactions-eyebrow">
+                  <i className="bi bi-clock-history"></i>
+                  ACTIVITY LOG
+                </div>
+
+                <h3>All Transactions</h3>
+
                 <p>Complete history of your virtual trades.</p>
               </div>
 
-              <span className="badge bg-light text-dark border">
+              <span className="transactions-record-badge">
                 {transactions.length} Records
               </span>
             </div>
 
             <div className="table-responsive">
-              <table className="table table-hover align-middle transactions-table">
+              <table className="table align-middle transactions-table">
                 <thead>
                   <tr>
                     <th>Date &amp; Time</th>
@@ -154,12 +236,17 @@ function Transactions() {
                 <tbody>
                   {transactions.map((transaction) => (
                     <tr key={transaction._id || transaction.id}>
-                      <td>{formatDate(transaction.createdAt)}</td>
+                      <td>
+                        <div className="transaction-date">
+                          {formatDate(transaction.createdAt)}
+                        </div>
+                      </td>
 
                       <td>
                         <div className="transaction-stock-symbol">
                           {transaction.stock?.symbol || 'N/A'}
                         </div>
+
                         <div className="transaction-company">
                           {transaction.stock?.companyName || 'Unknown Company'}
                         </div>
@@ -173,11 +260,22 @@ function Transactions() {
                               : 'transaction-sell'
                           }`}
                         >
+                          <i
+                            className={`bi ${
+                              transaction.type === 'BUY'
+                                ? 'bi-arrow-down-left'
+                                : 'bi-arrow-up-right'
+                            }`}
+                          ></i>
                           {transaction.type}
                         </span>
                       </td>
 
-                      <td>{transaction.quantity}</td>
+                      <td>
+                        <span className="transaction-quantity">
+                          {transaction.quantity}
+                        </span>
+                      </td>
 
                       <td>{formatCurrency(transaction.price)}</td>
 
@@ -189,13 +287,15 @@ function Transactions() {
                 </tbody>
               </table>
             </div>
+
+            <div className="transactions-table-footer">
+              <i className="bi bi-info-circle-fill"></i>
+              All transactions represent virtual trades for educational practice.
+            </div>
+
           </div>
         </>
       )}
-
-      <p className="text-muted small mt-4 mb-0">
-        All transactions represent virtual trades for educational practice.
-      </p>
     </div>
   );
 }

@@ -39,6 +39,9 @@ function Portfolio() {
 
   const profitLoss = Number(summary.totalProfitLoss || 0);
   const isProfit = profitLoss >= 0;
+  const profitPercentage = Number(
+    summary.totalProfitLossPercentage || 0
+  );
 
   return (
     <div className="portfolio-page">
@@ -47,11 +50,11 @@ function Portfolio() {
       <div className="portfolio-header">
         <div>
           <div className="portfolio-eyebrow">
-            <i className="bi bi-pie-chart-fill me-2"></i>
+            <i className="bi bi-pie-chart-fill"></i>
             INVESTMENT OVERVIEW
           </div>
 
-          <h2 className="portfolio-title">My Portfolio</h2>
+          <h1 className="portfolio-title">My Portfolio</h1>
 
           <p className="portfolio-subtitle">
             Track your virtual investments and monitor your performance.
@@ -59,55 +62,85 @@ function Portfolio() {
         </div>
 
         <Link to="/stocks" className="portfolio-explore-btn">
-          <i className="bi bi-plus-lg me-2"></i>
+          <i className="bi bi-plus-lg"></i>
           Explore Stocks
         </Link>
       </div>
 
       {error && (
-        <div className="alert alert-danger" role="alert">
-          <i className="bi bi-exclamation-circle me-2"></i>
+        <div className="portfolio-error" role="alert">
+          <i className="bi bi-exclamation-circle-fill"></i>
           {error}
         </div>
       )}
 
       {loading ? (
         <div className="portfolio-loading">
-          <div className="spinner-border text-primary" role="status"></div>
+          <div className="spinner-border" role="status"></div>
           <p>Loading your portfolio...</p>
         </div>
       ) : (
         <>
-          {/* Summary Cards */}
+          {/* Portfolio Summary */}
+          <div className="portfolio-summary-heading">
+            <div>
+              <h3>Portfolio Summary</h3>
+              <p>Your investment performance at a glance</p>
+            </div>
+
+            <span className="portfolio-live-label">
+              <span></span>
+              YOUR OVERVIEW
+            </span>
+          </div>
+
           <div className="portfolio-summary-grid">
 
+            {/* Total Invested */}
             <div className="portfolio-summary-card">
               <div className="portfolio-card-top">
                 <span className="portfolio-card-label">Total Invested</span>
+
                 <div className="portfolio-icon portfolio-icon-blue">
                   <i className="bi bi-wallet2"></i>
                 </div>
               </div>
 
               <h3>{formatCurrency(summary.totalInvested)}</h3>
+
               <p>Amount invested in holdings</p>
+
+              <div className="portfolio-card-bottom">
+                <i className="bi bi-shield-check"></i>
+                Virtual capital
+              </div>
             </div>
 
+            {/* Current Value */}
             <div className="portfolio-summary-card">
               <div className="portfolio-card-top">
                 <span className="portfolio-card-label">Current Value</span>
+
                 <div className="portfolio-icon portfolio-icon-purple">
                   <i className="bi bi-graph-up-arrow"></i>
                 </div>
               </div>
 
               <h3>{formatCurrency(summary.totalCurrentValue)}</h3>
+
               <p>Present value of your holdings</p>
+
+              <div className="portfolio-card-bottom">
+                <i className="bi bi-bar-chart-line"></i>
+                Portfolio valuation
+              </div>
             </div>
 
-            <div className="portfolio-summary-card">
+            {/* Profit / Loss */}
+            <div className="portfolio-summary-card portfolio-performance-card">
               <div className="portfolio-card-top">
                 <span className="portfolio-card-label">Total Profit / Loss</span>
+
                 <div className={`portfolio-icon ${isProfit ? 'portfolio-icon-green' : 'portfolio-icon-red'}`}>
                   <i className={`bi ${isProfit ? 'bi-trending-up' : 'bi-trending-down'}`}></i>
                 </div>
@@ -118,19 +151,28 @@ function Portfolio() {
               </h3>
 
               <span className={`portfolio-percentage ${isProfit ? 'portfolio-profit' : 'portfolio-loss'}`}>
-                <i className={`bi ${isProfit ? 'bi-arrow-up-right' : 'bi-arrow-down-right'} me-1`}></i>
-                {Number(summary.totalProfitLossPercentage || 0).toFixed(2)}%
+                <i className={`bi ${isProfit ? 'bi-arrow-up-right' : 'bi-arrow-down-right'}`}></i>
+                {profitPercentage.toFixed(2)}%
               </span>
+
+              <div className="portfolio-card-bottom">
+                <i className="bi bi-activity"></i>
+                Overall performance
+              </div>
             </div>
 
           </div>
 
-          {/* Holdings Section */}
+          {/* Holdings */}
           {portfolio.length === 0 ? (
             <div className="portfolio-empty-card">
               <div className="portfolio-empty-icon">
                 <i className="bi bi-pie-chart"></i>
               </div>
+
+              <span className="portfolio-empty-eyebrow">
+                START YOUR JOURNEY
+              </span>
 
               <h4>Your portfolio is empty</h4>
 
@@ -140,7 +182,7 @@ function Portfolio() {
               </p>
 
               <Link to="/stocks" className="portfolio-explore-btn">
-                <i className="bi bi-search me-2"></i>
+                <i className="bi bi-search"></i>
                 Browse Stocks
               </Link>
             </div>
@@ -149,12 +191,18 @@ function Portfolio() {
 
               <div className="portfolio-section-header">
                 <div>
-                  <h5>Your Holdings</h5>
+                  <div className="portfolio-eyebrow">
+                    <i className="bi bi-briefcase-fill"></i>
+                    INVESTMENT DETAILS
+                  </div>
+
+                  <h3>Your Holdings</h3>
+
                   <p>Overview of your virtual stock investments</p>
                 </div>
 
                 <span className="portfolio-holdings-count">
-                  <i className="bi bi-briefcase me-2"></i>
+                  <i className="bi bi-stack"></i>
                   {portfolio.length} {portfolio.length === 1 ? 'Stock' : 'Stocks'}
                 </span>
               </div>
@@ -193,8 +241,10 @@ function Portfolio() {
                             </span>
                           </td>
 
-                          <td className="portfolio-quantity">
-                            {holding.quantity}
+                          <td>
+                            <span className="portfolio-quantity">
+                              {holding.quantity}
+                            </span>
                           </td>
 
                           <td>{formatCurrency(holding.averageBuyPrice)}</td>
@@ -211,7 +261,7 @@ function Portfolio() {
 
                           <td>
                             <span className={`portfolio-pl-badge ${holdingIsProfit ? 'portfolio-pl-positive' : 'portfolio-pl-negative'}`}>
-                              <i className={`bi ${holdingIsProfit ? 'bi-arrow-up-right' : 'bi-arrow-down-right'} me-1`}></i>
+                              <i className={`bi ${holdingIsProfit ? 'bi-arrow-up-right' : 'bi-arrow-down-right'}`}></i>
                               {formatCurrency(Math.abs(holdingProfit))}
                             </span>
                           </td>
@@ -223,7 +273,7 @@ function Portfolio() {
               </div>
 
               <div className="portfolio-table-footer">
-                <i className="bi bi-info-circle me-2"></i>
+                <i className="bi bi-info-circle-fill"></i>
                 All holdings represent virtual investments for educational practice.
               </div>
 

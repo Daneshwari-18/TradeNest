@@ -1,107 +1,236 @@
 
 .transactions-page {
-  padding-top: 28px;
-  padding-bottom: 40px;
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 42px 32px 55px;
+  color: var(--text-primary);
 }
 
+/* Header */
 .transactions-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 24px;
+  margin-bottom: 42px;
+}
+
+.transactions-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.transactions-header h1 {
+  margin-bottom: 9px;
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.transactions-header p,
+.transactions-section-heading p,
+.transactions-card-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.transactions-trade-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 5px 18px rgba(57, 133, 255, 0.18);
+  transition: all 0.2s ease;
+}
+
+.transactions-trade-btn:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(57, 133, 255, 0.25);
+}
+
+/* Section heading */
+.transactions-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 16px;
-  margin-bottom: 28px;
+  margin-bottom: 18px;
 }
 
-.transactions-header h2 {
-  color: #172b4d;
+.transactions-section-heading h3,
+.transactions-card-header h3 {
+  margin-bottom: 5px;
+  font-size: 19px;
   font-weight: 750;
-  margin-bottom: 6px;
 }
 
-.transactions-header p {
-  color: #718096;
-  margin-bottom: 0;
+.transactions-count-label,
+.transactions-record-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
+/* Summary cards */
 .transactions-summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin-bottom: 28px;
+  gap: 20px;
+  margin-bottom: 30px;
 }
 
 .transaction-stat-card {
-  background: #fff;
-  border: 1px solid #e8edf3;
-  border-radius: 14px;
-  padding: 20px;
-  box-shadow: 0 3px 12px rgba(25, 42, 70, 0.04);
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, var(--bg-card), var(--bg-secondary));
+  box-shadow: var(--shadow-card);
+  transition: all 0.25s ease;
+}
+
+.transaction-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-glow);
+}
+
+.transaction-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
 
 .transaction-stat-label {
-  color: #718096;
-  font-size: 0.9rem;
-  margin-bottom: 9px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.transaction-stat-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 19px;
+}
+
+.stat-icon-blue {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.stat-icon-green {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.stat-icon-red {
+  color: var(--danger);
+  background: var(--danger-soft);
 }
 
 .transaction-stat-value {
-  color: #172b4d;
-  font-size: 1.55rem;
-  font-weight: 750;
-  margin-bottom: 0;
+  margin: 17px 0 5px;
+  color: var(--text-primary);
+  font-size: clamp(22px, 2.5vw, 29px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  overflow-wrap: anywhere;
 }
 
+.transaction-stat-caption {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* Main transaction card */
 .transactions-card {
-  background: #fff;
-  border: 1px solid #e8edf3;
-  border-radius: 14px;
-  box-shadow: 0 3px 12px rgba(25, 42, 70, 0.04);
   overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
 }
 
 .transactions-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  padding: 22px 24px;
-  border-bottom: 1px solid #edf0f4;
+  gap: 18px;
+  padding: 24px 25px;
+  border-bottom: 1px solid var(--border);
 }
 
-.transactions-card-header h5 {
-  color: #172b4d;
-  font-weight: 700;
-  margin-bottom: 4px;
+.transactions-card-header .transactions-eyebrow {
+  margin-bottom: 9px;
 }
 
-.transactions-card-header p {
-  color: #718096;
-  font-size: 0.88rem;
-  margin-bottom: 0;
+.transactions-card-header h3 {
+  margin-bottom: 5px;
+  font-size: 19px;
 }
 
+/* Table */
 .transactions-table {
-  margin-bottom: 0;
-  min-width: 760px;
+  width: 100%;
+  min-width: 780px;
+  margin: 0;
+  color: var(--text-primary);
+  border-collapse: collapse;
+  vertical-align: middle;
 }
 
 .transactions-table thead th {
-  background: #f7f9fc;
-  color: #64748b;
-  font-size: 0.78rem;
-  font-weight: 700;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 15px 18px;
-  border-bottom: 1px solid #e8edf3;
   white-space: nowrap;
 }
 
 .transactions-table tbody td {
-  color: #334155;
-  padding: 17px 18px;
-  border-bottom: 1px solid #f0f2f5;
-  vertical-align: middle;
+  padding: 19px 20px;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
   white-space: nowrap;
 }
 
@@ -109,92 +238,224 @@
   border-bottom: none;
 }
 
+.transactions-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.transactions-table tbody tr:hover td {
+  background: rgba(57, 133, 255, 0.045);
+}
+
+.transaction-date {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
 .transaction-stock-symbol {
-  color: #172b4d;
-  font-weight: 750;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
 }
 
 .transaction-company {
-  color: #8491a3;
-  font-size: 0.8rem;
+  max-width: 190px;
   margin-top: 3px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
 }
 
 .transaction-type {
   display: inline-flex;
   align-items: center;
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 0.75rem;
-  font-weight: 750;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
 }
 
 .transaction-buy {
-  color: #15803d;
-  background: #dcfce7;
+  background: var(--success-soft);
+  color: var(--success);
 }
 
 .transaction-sell {
-  color: #dc2626;
-  background: #fee2e2;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.transaction-quantity {
+  color: var(--text-primary);
+  font-weight: 700;
 }
 
 .transaction-amount {
-  color: #172b4d;
-  font-weight: 700;
+  color: var(--text-primary) !important;
+  font-weight: 800;
 }
 
+.transactions-table-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 15px 22px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-secondary);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.transactions-table-footer i {
+  color: var(--accent);
+}
+
+/* Loading and errors */
+.transactions-loading {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+.transactions-loading .spinner-border {
+  width: 34px;
+  height: 34px;
+  color: var(--accent);
+}
+
+.transactions-loading p {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.transactions-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  padding: 15px 18px;
+  border: 1px solid rgba(255, 100, 124, 0.25);
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 14px;
+}
+
+/* Empty state */
 .transactions-empty {
+  display: flex;
+  min-height: 370px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 25px;
   text-align: center;
-  padding: 65px 20px;
 }
 
 .transactions-empty-icon {
-  font-size: 3.5rem;
-  color: #a0aec0;
+  display: grid;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 22px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 32px;
 }
 
-.transactions-empty h5 {
-  color: #172b4d;
-  font-weight: 700;
-  margin-top: 16px;
+.transactions-empty-eyebrow {
+  margin-bottom: 9px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.transactions-empty h3 {
+  margin-bottom: 9px;
+  font-size: 22px;
+  font-weight: 800;
 }
 
 .transactions-empty p {
-  color: #718096;
-  margin-bottom: 22px;
+  max-width: 420px;
+  margin-bottom: 23px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
 }
 
-.transactions-loading {
-  text-align: center;
-  padding: 65px 20px;
-  color: #718096;
+/* Responsive */
+@media (max-width: 992px) {
+  .transactions-page {
+    padding: 32px 22px 45px;
+  }
+
+  .transactions-summary {
+    gap: 14px;
+  }
+
+  .transaction-stat-card {
+    padding: 19px;
+  }
 }
 
 @media (max-width: 768px) {
   .transactions-page {
-    padding-top: 20px;
+    padding: 25px 16px 38px;
   }
 
   .transactions-header {
     align-items: flex-start;
     flex-direction: column;
+    margin-bottom: 30px;
+  }
+
+  .transactions-header .transactions-trade-btn {
+    width: 100%;
   }
 
   .transactions-summary {
     grid-template-columns: 1fr;
-    gap: 12px;
   }
 
-  .transaction-stat-card {
-    padding: 17px;
-  }
-
-  .transaction-stat-value {
-    font-size: 1.35rem;
+  .transactions-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .transactions-card-header {
-    padding: 18px;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .transactions-table thead th,
+  .transactions-table tbody td {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 420px) {
+  .transactions-page {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .transactions-header h1 {
+    font-size: 27px;
+  }
+
+  .transaction-stat-value {
+    font-size: 23px;
   }
 }
